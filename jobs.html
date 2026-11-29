@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Vacancies – Career Group 2.0</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="list">
+<div id="site-header"></div>
+<main class="container">
+  <div class="page-title"><h1 id="list-title">All Live Vacancies</h1><p>Filter by category, qualification or state.</p></div>
+  <div class="filters">
+    <input id="f-q" type="search" placeholder="Search title, organisation, post…">
+    <select id="f-cat"></select>
+    <select id="f-qual"></select>
+    <select id="f-state"></select>
+    <select id="f-sort" style="grid-column:span 1">
+      <option value="latest">Sort: Latest</option>
+      <option value="lastdate">Sort: Last date (soonest)</option>
+      <option value="vacancies">Sort: Most vacancies</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="results"></div>
+</main>
+<div id="site-footer"></div>
+<script src="app.js"></script>
+</body>
+</html>
