@@ -1,6 +1,6 @@
 [
   {
-    "id": "jmx2wbwoummjl",
+    "id": "jmx1rzxvsd3tw",
     "title": "Bank of Baroda Recruitment 2026 – 837 Wealth Management (WMS) Posts",
     "org": "Bank of Baroda",
     "category": "job",
@@ -11,16 +11,16 @@
     "state": "All India",
     "startDate": "2026-11-04",
     "lastDate": "2026-12-07",
-    "fee": "",
+    "fee": "Gen/OBC/EWS ₹850 · SC/ST/Women/PwBD/Ex-SM ₹175",
     "fees": {
       "gen": "850",
       "obc": "850",
       "ews": "850",
       "sc": "175",
       "st": "175",
+      "women": "175",
       "ph": "175",
       "exs": "175",
-      "women": "175",
       "mode": "Online (payment gateway charges extra)",
       "note": "Fee is inclusive of GST and is non-refundable."
     },
@@ -42,9 +42,9 @@
         "qualStyle": "bullet",
         "ageMin": 35,
         "ageMax": 50,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "35-50 yrs"
       },
       {
         "name": "Head Investment (AVP II)",
@@ -54,9 +54,9 @@
         "qualStyle": "bullet",
         "ageMin": 35,
         "ageMax": 50,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "35-50 yrs"
       },
       {
         "name": "Territory Head (AVP I)",
@@ -66,9 +66,9 @@
         "qualStyle": "bullet",
         "ageMin": 28,
         "ageMax": 42,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "28-42 yrs"
       },
       {
         "name": "Investment Product Manager (AVP I)",
@@ -78,9 +78,9 @@
         "qualStyle": "bullet",
         "ageMin": 26,
         "ageMax": 45,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "26-45 yrs"
       },
       {
         "name": "Senior Relationship Manager (Deputy Manager)",
@@ -90,18 +90,35 @@
         "qualStyle": "bullet",
         "ageMin": 24,
         "ageMax": 35,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "24-35 yrs"
       }
     ],
     "createdAt": 1795581000000,
-    "updatedAt": 1795581000000,
+    "updatedAt": 1796025819833,
     "posted": "2026-11-25",
-    "ageNote": "Age limit differs by post – see the post-wise table."
+    "ageNote": "Age limit differs by post – see the post-wise table.",
+    "ageAsOn": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "Bank of Baroda Recruitment 2026",
+    "seoTitle": "Bank of Baroda Recruitment 2026 – 837 Wealth Management...",
+    "slug": "bank-of-baroda-recruitment-2026",
+    "metaDesc": "Bank of Baroda Recruitment 2026: Bank of Baroda. 837 vacancies. Last date 07 Dec 2026. Check eligibility, age limit, fee, selection process and apply link..."
   },
   {
-    "id": "jmx2wbwovsgyl",
+    "id": "jmx1rzxvs6mlf",
     "title": "NLC India GET Recruitment 2026 – 143 Graduate Executive Trainee Posts (GATE 2025)",
     "org": "NLC India Limited",
     "category": "job",
@@ -112,7 +129,7 @@
     "state": "All India",
     "startDate": "2026-11-13",
     "lastDate": "2026-12-14",
-    "fee": "",
+    "fee": "Gen/OBC/EWS ₹854 · SC/ST/PwBD/Ex-SM ₹354",
     "fees": {
       "gen": "854",
       "obc": "854",
@@ -120,7 +137,9 @@
       "sc": "354",
       "st": "354",
       "ph": "354",
-      "exs": "354"
+      "exs": "354",
+      "mode": "",
+      "note": ""
     },
     "salary": "₹50,000 – ₹1,60,000 (Grade E-2)",
     "description": "NLC India Limited (Advt. No. 10/2026) invites applications for Graduate Executive Trainees in Mechanical, Electrical, Civil and Mining disciplines through valid GATE 2025 scores. Training period is 1 year; approximate annual CTC is ₹14.50 lakh.",
@@ -149,9 +168,9 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 30,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "18-30 yrs"
       },
       {
         "name": "Graduate Executive Trainee – Electrical",
@@ -161,9 +180,9 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 30,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "18-30 yrs"
       },
       {
         "name": "Graduate Executive Trainee – Civil",
@@ -173,9 +192,9 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 30,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "18-30 yrs"
       },
       {
         "name": "Graduate Executive Trainee – Mining",
@@ -185,19 +204,35 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 30,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "18-30 yrs"
       }
     ],
     "createdAt": 1794544200000,
-    "updatedAt": 1794544200000,
+    "updatedAt": 1796025828769,
     "posted": "2026-11-13",
     "ageAsOn": "2026-11-01",
-    "ageNote": "Upper age limit: UR 30 yrs, OBC-NCL 33 yrs, SC/ST 35 yrs. PwBD and Ex-Servicemen as per rules."
+    "ageNote": "Upper age limit: UR 30 yrs, OBC-NCL 33 yrs, SC/ST 35 yrs. PwBD and Ex-Servicemen as per rules.",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "NLC India GET Recruitment 2026",
+    "seoTitle": "NLC India GET Recruitment 2026 – 143 Graduate Executive...",
+    "slug": "nlc-india-get-recruitment-2026",
+    "metaDesc": "NLC India GET Recruitment 2026: NLC India Limited. 143 vacancies. Last date 14 Dec 2026. Check eligibility, age limit, fee, selection process and apply link..."
   },
   {
-    "id": "jmx2wbwovqnp5",
+    "id": "jmx1rzxvs6hfs",
     "title": "DSSSB Recruitment 2026 (Adv. 06/2026) – 1,260 Junior Engineer (Electrical) & MTS Posts",
     "org": "Delhi Subordinate Services Selection Board (DSSSB)",
     "category": "job",
@@ -208,14 +243,14 @@
     "state": "Delhi",
     "startDate": "2026-11-12",
     "lastDate": "2026-12-11",
-    "fee": "",
+    "fee": "Gen ₹100 · SC/ST/Women/PwBD/Ex-SM Free",
     "fees": {
       "gen": "100",
       "sc": "0",
       "st": "0",
+      "women": "0",
       "ph": "0",
       "exs": "0",
-      "women": "0",
       "mode": "Online via SBI ePay",
       "note": "Women, SC, ST, PwBD and eligible Ex-Servicemen are exempted. For any other category, check the official advertisement."
     },
@@ -237,9 +272,9 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 32,
-        "age": "",
         "pay": "Level 6 (Level 8 in Delhi Transco)",
-        "vac": {}
+        "vac": {},
+        "age": "18-32 yrs"
       },
       {
         "name": "Multi-Tasking Staff (MTS)",
@@ -249,18 +284,35 @@
         "qualStyle": "bullet",
         "ageMin": 18,
         "ageMax": 27,
-        "age": "",
         "pay": "Level 1",
-        "vac": {}
+        "vac": {},
+        "age": "18-27 yrs"
       }
     ],
     "createdAt": 1794544200000,
-    "updatedAt": 1794544200000,
+    "updatedAt": 1796025835958,
     "posted": "2026-11-13",
-    "ageNote": "JE: typically 18 – 32 years; MTS: 18 – 27 years, with relaxation as per rules. Check the advertisement for post-wise limits."
+    "ageNote": "JE: typically 18 – 32 years; MTS: 18 – 27 years, with relaxation as per rules. Check the advertisement for post-wise limits.",
+    "ageAsOn": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "DSSSB Recruitment 2026 (Adv. 06/2026)",
+    "seoTitle": "DSSSB Recruitment 2026 (Adv. 06/2026) – 1,260 Junior...",
+    "slug": "dsssb-recruitment-2026-adv-06-2026",
+    "metaDesc": "DSSSB Recruitment 2026 (Adv. 06/2026): Delhi Subordinate Services Selection Board (DSSSB). 1,260 vacancies. Last date 11 Dec 2026. Check eligibility, age..."
   },
   {
-    "id": "jmx2wbwovwomp",
+    "id": "jmx1rzxvsn5u8",
     "title": "RRC Northern Railway Act Apprentice Recruitment 2026 – 4,651 Posts",
     "org": "Railway Recruitment Cell, Northern Railway",
     "category": "job",
@@ -291,19 +343,35 @@
         "qualStyle": "bullet",
         "ageMin": 15,
         "ageMax": 24,
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": "15-24 yrs"
       }
     ],
     "createdAt": 1794198600000,
-    "updatedAt": 1794198600000,
+    "updatedAt": 1796025844454,
     "posted": "2026-11-09",
     "ageAsOn": "2026-12-11",
-    "ageNote": "Candidate should not have completed 24 years on 11 December 2026. Relaxation for reserved categories as per Government rules."
+    "ageNote": "Candidate should not have completed 24 years on 11 December 2026. Relaxation for reserved categories as per Government rules.",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "RRC Northern Railway Act Apprentice Recruitment 2026",
+    "seoTitle": "RRC Northern Railway Act Apprentice Recruitment 2026 –...",
+    "slug": "rrc-northern-railway-act-apprentice-recruitment-2026",
+    "metaDesc": "RRC Northern Railway Act Apprentice Recruitment 2026: Railway Recruitment Cell, Northern Railway. 4,651 vacancies. Last date 11 Dec 2026. Check eligibility,..."
   },
   {
-    "id": "jmx2wbwovldh3",
+    "id": "jmx1rzxvsgrrs",
     "title": "UKSSSC Police Constable & Other Uniformed Posts 2026 (Adv. 84/2026) – 1,694 Vacancies",
     "org": "Uttarakhand Subordinate Service Selection Commission (UKSSSC)",
     "category": "job",
@@ -347,9 +415,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "PAC / IRB Constable (Male)",
@@ -359,9 +427,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "District Police Constable (Female)",
@@ -371,9 +439,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Fireman (Male / Female)",
@@ -383,9 +451,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Forest Guard",
@@ -395,9 +463,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Special Tiger Guard",
@@ -407,9 +475,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Jail Warder (Male)",
@@ -419,9 +487,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Jail Warder (Female)",
@@ -431,9 +499,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Secretariat Guard",
@@ -443,9 +511,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Excise Constable",
@@ -455,9 +523,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Transport Constable",
@@ -467,18 +535,35 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       }
     ],
     "createdAt": 1794889800000,
-    "updatedAt": 1794889800000,
+    "updatedAt": 1796025858636,
     "posted": "2026-11-17",
-    "ageNote": "Age limit is post-specific – see Advertisement No. 84/2026. Relaxation as per applicable Government rules."
+    "ageNote": "Age limit is post-specific – see Advertisement No. 84/2026. Relaxation as per applicable Government rules.",
+    "ageAsOn": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "UKSSSC Police Constable & Other Uniformed Posts 2026 (Adv. 84/2026)",
+    "seoTitle": "UKSSSC Police Constable & Other Uniformed Posts 2026...",
+    "slug": "uksssc-police-constable-and-other-uniformed-posts-2026-adv-84-2026",
+    "metaDesc": "UKSSSC Police Constable & Other Uniformed Posts 2026 (Adv. 84/2026): Uttarakhand Subordinate Service Selection Commission (UKSSSC). 1,694 vacancies. Last..."
   },
   {
-    "id": "jmx2wbwovqkyz",
+    "id": "jmx1rzxvsfzqn",
     "title": "RRB Isolated Categories Recruitment 2026 (CEN 09/2026) – 191 Posts",
     "org": "Railway Recruitment Boards (RRB)",
     "category": "job",
@@ -616,7 +701,7 @@
     "ageNote": "Age 18 – 40 years depending on the post. Upper-age relaxation for reserved categories as per Government rules."
   },
   {
-    "id": "jmx2wbwovd5z8",
+    "id": "jmx1rzxvs2esr",
     "title": "UPSSSC Inter Level Recruitment 2026 (Adv. 26-Exam/2026) – 1,784 Posts",
     "org": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
     "category": "job",
@@ -803,7 +888,7 @@
     "ageNote": "Minimum age 18 – 21 years and maximum age 30 – 40 years depending on the post. Relaxation as per UPSSSC rules."
   },
   {
-    "id": "jmx2wbwov36d9",
+    "id": "jmx1rzxvtdf5k",
     "title": "IBPS RRB Clerk (Office Assistant) Prelims Admit Card 2026 – CRP RRBs XV",
     "org": "Institute of Banking Personnel Selection (IBPS)",
     "category": "admit",
@@ -842,7 +927,7 @@
     "examDate": "2026-12-06"
   },
   {
-    "id": "jmx2wbwov8wt5",
+    "id": "jmx1rzxvtmhf3",
     "title": "RSSB CET Senior Secondary (12th Level) Admit Card 2026",
     "org": "Rajasthan Staff Selection Board (RSSB)",
     "category": "admit",
@@ -877,7 +962,7 @@
     "examDate": "2026-12-01"
   },
   {
-    "id": "jmx2wbwovq5q8",
+    "id": "jmx1rzxvt8vpf",
     "title": "IBPS RRB PO (Officer Scale-I) Prelims Admit Card 2026 – CRP RRBs XV",
     "org": "Institute of Banking Personnel Selection (IBPS)",
     "category": "admit",
@@ -912,7 +997,7 @@
     "examDate": "2026-11-21"
   },
   {
-    "id": "jmx2wbwovxa4j",
+    "id": "jmx1rzxvtmg4e",
     "title": "RRB Group D Result 2026 (CEN 09/2025) – CBT Result & Zone-wise Cut-off Declared",
     "org": "Railway Recruitment Boards (RRB)",
     "category": "result",
@@ -951,7 +1036,7 @@
     "resultDate": "2026-11-12"
   },
   {
-    "id": "jmx2wbwov62jb",
+    "id": "jmx1rzxvt76m3",
     "title": "SBI Clerk Prelims Result 2026 (CRPD/CR/2026-27/17) – 7,680 Regular Vacancies",
     "org": "State Bank of India",
     "category": "result",
@@ -990,7 +1075,7 @@
     "resultDate": "2026-11-18"
   },
   {
-    "id": "jmx2wbwov90tj",
+    "id": "jmx1rzxvt116e",
     "title": "UPSSSC Excise Constable Result 2026 (Adv. 08-Exam/2026) – Cut-off Out",
     "org": "Uttar Pradesh Subordinate Service Selection Commission (UPSSSC)",
     "category": "result",
@@ -1023,5 +1108,340 @@
     "posted": "2026-11-23",
     "stage": "Written Exam Result & Cut-off",
     "resultDate": "2026-11-23"
+  },
+  {
+    "id": "jmx1se8pbva5b",
+    "createdAt": 1795953587087,
+    "updatedAt": 1796025295962,
+    "category": "job",
+    "parentId": "",
+    "fee": "",
+    "fees": {},
+    "posts": [
+      {
+        "name": "Fitter",
+        "vacancies": 10,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.11,040/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Welder - G&E / TIG & MIG / Pipe & Pressure Vessel/ Structural / Advance",
+        "vacancies": 12,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.10,560/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Machinist",
+        "vacancies": 6,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.11,040/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Instrument Mechanic",
+        "vacancies": 2,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.11,040/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Electrician",
+        "vacancies": 5,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.11,040/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Mechanic (Motor Vehicle)",
+        "vacancies": 2,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs.11,040/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      },
+      {
+        "name": "Plumber / Pump Operator-Cum-Mechanic",
+        "vacancies": 3,
+        "qualification": "ITI",
+        "qualDetail": "High School Pass and ITI pass as a Regular Full Time candidate from NCVT recognized institute",
+        "qualStyle": "bullet",
+        "ageMin": 18,
+        "ageMax": 27,
+        "pay": "Rs. 10,560/-",
+        "vac": {},
+        "age": "18-27 yrs"
+      }
+    ],
+    "dates": [],
+    "status": "published",
+    "featured": true,
+    "archived": false,
+    "title": "BHEL - Bharat Heavy Electricals Limited",
+    "org": "Bharat Heavy Electricals Limited",
+    "state": "BHEL Thirumayam",
+    "salary": "",
+    "startDate": "2026-11-29",
+    "lastDate": "2026-12-10",
+    "description": "",
+    "howto": "Who Is Not Eligible\nCandidates who completed their ITI through Distance Learning/Part Time/Correspondence/Sandwich courses shall not be considered for apprenticeship training in BHEL.\nCandidates who have already undergone, or are currently undergoing, apprenticeship training in any other establishment under the Apprentices Act, 1961 are not eligible to apply.\nOther Conditions\nCandidates must be registered on the RDSDE (NAPS) portal (https://www.apprenticeshipindia.gov.in); only candidates with an RDSDE (NAPS) Registration No. will be considered.\nOnly candidates who passed their qualifying examination from recognized academic institutions located in the state of Tamilnadu will be considered for selection. If Tamilnadu candidates are not available for any branch, vacancies will be filled with other candidates as per procedure for such trades.\nCandidates selected as apprentices will have to fulfil the minimum physical fitness standard / parameters specified in the Apprentices Act, Clause 4 of the Apprenticeship Rules, 1992 and amendments thereof, if any.\nCandidates must have an active e-mail ID and mobile phone number that remain valid for at least the next one year.",
+    "selection": "",
+    "applyLink": "https://www.apprenticeshipindia.gov.in/",
+    "notifLink": "",
+    "notifLinkHi": "",
+    "officialSite": "https://www.apprenticeshipindia.gov.in/",
+    "ageAsOn": "",
+    "ageNote": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "",
+    "seoTitle": "",
+    "slug": "bhel-bharat-heavy-electricals-limited",
+    "metaDesc": ""
+  },
+  {
+    "id": "jmx1t13lem853",
+    "createdAt": 1795954653554,
+    "updatedAt": 1796025229555,
+    "category": "job",
+    "parentId": "",
+    "fee": "Gen/OBC/EWS ₹1,072 · SC/ST/PwBD/Ex-SM ₹472",
+    "fees": {
+      "gen": "1072",
+      "obc": "1072",
+      "ews": "1072",
+      "sc": "472",
+      "st": "472",
+      "ph": "472",
+      "exs": "472",
+      "mode": "",
+      "note": ""
+    },
+    "posts": [
+      {
+        "name": "Mechanical",
+        "vacancies": 103,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 43,
+          "ews": 11,
+          "obc": 28,
+          "sc": 16,
+          "st": 5
+        },
+        "age": ""
+      },
+      {
+        "name": "Electrical",
+        "vacancies": 30,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 16,
+          "ews": 2,
+          "obc": 5,
+          "sc": 5,
+          "st": 2
+        },
+        "age": ""
+      },
+      {
+        "name": "Electronics",
+        "vacancies": 11,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 5,
+          "obc": 4,
+          "sc": 2
+        },
+        "age": ""
+      },
+      {
+        "name": "Civil",
+        "vacancies": 26,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 12,
+          "ews": 2,
+          "obc": 7,
+          "sc": 3,
+          "st": 2
+        },
+        "age": ""
+      },
+      {
+        "name": "HR",
+        "vacancies": 20,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 13,
+          "obc": 3,
+          "sc": 3,
+          "st": 1
+        },
+        "age": ""
+      },
+      {
+        "name": "Finance",
+        "vacancies": 25,
+        "qualification": "Diploma",
+        "qualDetail": "",
+        "qualStyle": "bullet",
+        "ageMin": "",
+        "ageMax": "",
+        "pay": "",
+        "vac": {
+          "ur": 13,
+          "ews": 1,
+          "obc": 7,
+          "sc": 4
+        },
+        "age": ""
+      }
+    ],
+    "dates": [],
+    "status": "published",
+    "featured": true,
+    "archived": false,
+    "title": "BHEL SUPERVISOR TRAINEE – 2027 RECRUITMENT",
+    "org": "BHARAT HEAVY ELECTRICALS LIMITED",
+    "state": "Trichy, Ranipet, Hyderabad, Bangalore, Haridwar, Bhopal, Vizag, Jhansi, Jagdishpur & Power Sector Sites",
+    "salary": "",
+    "startDate": "2026-11-25",
+    "lastDate": "2026-12-28",
+    "description": "",
+    "howto": "",
+    "selection": "",
+    "applyLink": "https://cdn.digialm.com/EForms/configuredHtml/33192/103379/HHccs0RNZAobMPyMcO/Index.html",
+    "notifLink": "https://careers.bhel.in/et_st_2027/ST%20Detailed%20AD%202026.pdf",
+    "notifLinkHi": "",
+    "officialSite": "https://careers.bhel.in/index.jsp#",
+    "ageAsOn": "",
+    "ageNote": "SC/ST: - by 5 years • OBC (NCL): – by 3 years • Persons with Disabilities Candidates: - by 10 years for General / - by 13 years for OBC (NCL) /- by 15 years for SC/ST. • Relaxation in age for Ex-Servicemen will be as per extant Govt. rules. • Upper age limit is relaxable by 5 years for the candidates who had ordinarily been domiciled in the state of Jammu & Kashmir during the period from 1/1/1980 to 31/12/1989.",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "",
+    "seoTitle": "",
+    "slug": "bhel-supervisor-trainee-2027-recruitment",
+    "metaDesc": ""
+  },
+  {
+    "id": "jmx2y503ipnqr",
+    "createdAt": 1796023699902,
+    "updatedAt": 1796025803229,
+    "category": "admit",
+    "parentId": "",
+    "fee": "",
+    "fees": {},
+    "posts": [],
+    "dates": [],
+    "status": "published",
+    "featured": false,
+    "archived": false,
+    "title": "SSC CHSL 10+2 Tier-I Exam City Details 2026",
+    "org": "Staff Selection Commission (SSC)",
+    "state": "All India",
+    "salary": "",
+    "startDate": "",
+    "lastDate": "2026-12-31",
+    "description": "",
+    "howto": "",
+    "selection": "",
+    "applyLink": "",
+    "notifLink": "",
+    "notifLinkHi": "",
+    "officialSite": "",
+    "ageAsOn": "",
+    "ageNote": "",
+    "admitDate": "2026-11-23",
+    "examDate": "2026-12-03",
+    "slipLink": "https://ssc.gov.in/login",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "SSC CHSL 10+2 Tier-I Exam City Details 2026",
+    "seoTitle": "SSC CHSL 10+2 Tier-I Exam City Details 2026 | Career Group",
+    "slug": "ssc-chsl-10-2-tier-i-exam-city-details-2026",
+    "metaDesc": "SSC CHSL 10+2 Tier-I Exam City Details 2026: Staff Selection Commission (SSC). Last date 31 Dec 2026. Check eligibility, age limit, fee, selection process..."
   }
 ]
