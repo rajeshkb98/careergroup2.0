@@ -6,189 +6,258 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin – Career Group 2.0</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-<!-- LOGIN -->
+<!-- ================= LOGIN ================= -->
 <div class="login-wrap" id="login-view">
   <form class="login-card" id="login-form" autocomplete="off">
-    <div class="logo"><span class="logo-mark">CG</span><span>Career Group <b>2.0</b> · Admin</span></div>
+    <div class="logo"><span class="logo-mark" style="background:linear-gradient(135deg,#0f766e,#14b8a6)">CG</span><span>Career Group <b style="color:#0f766e">2.0</b> · Admin</span></div>
     <h1>Welcome back</h1>
     <p>Sign in to add, edit and manage vacancies.</p>
     <div class="err" id="login-err" hidden></div>
     <div class="field"><label>Username</label><input name="user" required autofocus></div>
     <div class="field"><label>Password</label><input name="pass" type="password" required></div>
-    <button class="btn" style="width:100%" type="submit">Sign in</button>
+    <button class="btn" style="width:100%;background:linear-gradient(135deg,#0f766e,#14b8a6)" type="submit">Sign in</button>
     <p class="hint" style="margin-top:14px">Default login: <b>admin</b> / <b>admin@123</b> – change it in Settings after signing in.</p>
-    <p class="hint" style="margin-top:8px"><a href="#" id="reset-login" style="color:var(--primary);font-weight:700">Forgot password? Reset login</a></p>
-    <p class="hint" style="margin-top:8px"><a href="index.html" style="color:var(--primary);font-weight:700">← Back to website</a></p>
+    <p class="hint" style="margin-top:8px"><a href="#" id="reset-login" style="color:#0f766e;font-weight:700">Forgot password? Reset login</a></p>
+    <p class="hint" style="margin-top:8px"><a href="index.html" style="color:#0f766e;font-weight:700">← Back to website</a></p>
   </form>
 </div>
 
-<!-- DASHBOARD -->
-<div id="admin-view" hidden>
-  <header class="admin-top"><div class="container nav-row">
-    <a class="logo" href="admin.html"><span class="logo-mark">CG</span><span>Career Group <b>2.0</b> · Admin</span></a>
-    <div class="spacer">
-      <a class="btn ghost sm" href="index.html" target="_blank">View site ↗</a>
-      <button class="btn ghost sm" id="btn-settings">⚙ Settings</button>
-      <button class="btn ghost sm" id="btn-logout">Logout</button>
-    </div>
-  </div></header>
+<!-- ================= ADMIN APP ================= -->
+<div class="adm" id="admin-view" hidden>
 
-  <main class="container">
-    <div class="page-title" style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
-      <div><h1>Manage Vacancies</h1><p>Expired posts move to “Old Jobs” automatically after their last date.</p></div>
-      <button class="btn" id="btn-new">＋ New Vacancy</button>
-    </div>
-    <div class="stats" style="margin-top:0" id="a-stats"></div>
-    <div class="tool">
-      <input id="a-search" type="search" placeholder="Search title or organisation…">
-      <select id="a-cat"></select>
-      <select id="a-status">
-        <option value="">All status</option><option value="live">Live</option><option value="soon">Closing ≤ 7 days</option>
-        <option value="draft">Draft</option><option value="expired">Expired / Old</option>
-      </select>
-    </div>
-    <div class="table-wrap panel" style="padding:0">
-      <table class="t a-table">
-        <thead><tr><th>Title</th><th>Category</th><th>Posts</th><th>Last Date</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="a-body"></tbody>
-      </table>
-    </div>
-  </main>
-</div>
+  <aside class="adm-side" id="adm-side">
+    <a class="adm-brand" href="#/dashboard">
+      <span class="adm-logo">CG</span>
+      <span><b>Career Group 2.0</b><small>Admin Panel</small></span>
+    </a>
+    <nav class="adm-nav">
+      <a href="#/dashboard" data-route="dashboard"><i data-ic="home"></i><span>Dashboard</span></a>
 
-<!-- VACANCY FORM -->
-<dialog id="job-dialog">
-  <form id="job-form" method="dialog" autocomplete="off">
-    <div class="dlg-head"><h2 id="dlg-title">New Vacancy</h2><button type="button" class="icon-btn" data-close>✕</button></div>
-    <div class="dlg-body">
-
-      <div class="field">
-        <label>What are you posting? *</label>
-        <div class="type-pick" id="type-pick"></div>
-        <input type="hidden" name="category" value="job">
-        <p class="hint" id="type-hint"></p>
-        <p class="notice" id="parent-note" hidden style="margin:10px 0 0;background:rgba(79,70,229,.1);color:var(--primary)"></p>
-        <p class="notice" id="type-change-note" hidden style="margin:10px 0 0;background:rgba(245,158,11,.15);color:#b45309"></p>
-      </div>
-
-      <div class="form-grid">
-        <div class="field full"><label>Title *</label><input name="title" required placeholder="e.g. SSC CGL 2026 – Combined Graduate Level Examination"></div>
-        <div class="field"><label>Organisation *</label><input name="org" required placeholder="Staff Selection Commission"></div>
-        <div class="field"><label>State / Location</label><input name="state" value="All India" list="state-list"><datalist id="state-list"></datalist></div>
-        <div class="field" data-sec="salary"><label>Salary / Pay Scale</label><input name="salary" placeholder="₹25,500 – ₹81,100"></div>
-      </div>
-
-      <!-- ===== Type specific details ===== -->
-      <div class="form-grid">
-        <div class="field" data-sec="stage"><label>Result stage</label><input name="stage" list="stage-list" placeholder="Prelims / Mains / Final / Cut-off"><datalist id="stage-list"><option>Prelims Result</option><option>Mains Result</option><option>Final Result</option><option>Merit List</option><option>Cut-off Marks</option><option>Score Card</option><option>Interview / DV Result</option></datalist></div>
-        <div class="field" data-sec="result"><label>Result declared on</label><input name="resultDate" type="date"></div>
-        <div class="field" data-sec="result"><label>Cut-off / Merit list link</label><input name="cutoffLink" type="url" placeholder="https://"></div>
-
-        <div class="field" data-sec="admit"><label>Admit card release date</label><input name="admitDate" type="date"></div>
-        <div class="field" data-sec="exam"><label>Exam date</label><input name="examDate" type="date"></div>
-        <div class="field" data-sec="admit"><label>Exam city slip link</label><input name="slipLink" type="url" placeholder="https://"></div>
-
-        <div class="field" data-sec="answer"><label>Answer key type</label><select name="keyType"><option value="">—</option><option>Provisional</option><option>Final</option></select></div>
-        <div class="field" data-sec="answer"><label>Objection window starts</label><input name="objStart" type="date"></div>
-
-        <div class="field" data-sec="syllabus"><label>Exam / Course name</label><input name="examName" placeholder="e.g. CUET PG 2026"></div>
-        <div class="field full" data-sec="syllabus"><label>Exam pattern &amp; syllabus <span class="hint">(one point per line)</span></label><textarea name="pattern" rows="6" placeholder="Paper 1: General Awareness – 50 questions&#10;Paper 2: Reasoning – 50 questions"></textarea></div>
-
-        <div class="field" data-sec="admission"><label>Course level</label><input name="courseLevel" list="level-list" placeholder="UG / PG / Diploma"><datalist id="level-list"><option>UG</option><option>PG</option><option>Diploma</option><option>Certificate</option><option>PhD</option><option>Integrated</option></datalist></div>
-        <div class="field" data-sec="admission"><label>Session / Batch</label><input name="session" placeholder="2026-27"></div>
-      </div>
-
-      <!-- ===== Dates ===== -->
-      <div class="form-grid">
-        <div class="field" data-sec="start"><label>Application start date</label><input name="startDate" type="date"></div>
-        <div class="field"><label id="lbl-last">Last Date</label><input name="lastDate" type="date"><span class="hint" id="hint-last"></span></div>
-      </div>
-
-      <!-- ===== Fee ===== -->
-      <div class="sec" data-sec="fee">
-        <div class="sub-head">
-          <h3>💰 Application Fee <span class="hint">– category-wise (₹). Enter 0 for free, leave blank if not applicable</span></h3>
-          <div class="fee-all"><input id="fee-all" placeholder="Same for all, e.g. 100"><button type="button" class="btn ghost sm" id="fee-fill">Fill empty</button></div>
-        </div>
-        <div class="fee-grid" id="fee-grid"></div>
-        <div class="form-grid">
-          <div class="field"><label>Payment mode</label><input name="fee_mode" placeholder="Online – UPI / Net Banking / Card"></div>
-          <div class="field"><label>Fee note</label><input name="fee_note" placeholder="Fee once paid is non-refundable"></div>
-          <div class="field full"><label>Or write fee as free text <span class="hint">(used only when no category amounts above)</span></label><input name="fee_text" placeholder="Gen/OBC ₹100 · SC/ST/Women ₹0"></div>
+      <div class="grp open" id="grp-posts">
+        <button type="button" class="grp-btn" id="grp-toggle"><i data-ic="file"></i><span>Job Posts</span><i data-ic="chev" data-s="16" class="chev"></i></button>
+        <div class="sub">
+          <a href="#/posts" data-route="posts"><span>All Posts</span><em class="nbadge" data-badge="all"></em></a>
+          <a href="#/new" data-route="new"><span>Add New</span></a>
+          <a href="#/categories" data-route="categories"><span>Categories</span></a>
+          <a href="#/tags" data-route="tags"><span>Tags</span></a>
         </div>
       </div>
 
-      <!-- ===== Age ===== -->
-      <div class="form-grid" data-sec="age">
-        <div class="field"><label>Age calculated as on</label><input name="ageAsOn" type="date"></div>
-        <div class="field"><label>Age relaxation note</label><input name="ageNote" placeholder="OBC 3 yrs, SC/ST 5 yrs, PwBD 10 yrs as per rules"></div>
-      </div>
+      <a href="#/old" data-route="old"><i data-ic="archive"></i><span>Old Jobs</span><em class="nbadge" data-badge="old"></em></a>
+      <a href="#/seo" data-route="seo"><i data-ic="search"></i><span>SEO Report</span></a>
+      <a href="#/settings" data-route="settings"><i data-ic="sliders"></i><span>Settings</span></a>
+      <a href="index.html" target="_blank" rel="noopener"><i data-ic="ext"></i><span>View Website</span></a>
+    </nav>
+  </aside>
+  <div class="adm-overlay" id="adm-overlay"></div>
 
-      <!-- ===== Posts ===== -->
-      <div class="sec" data-sec="posts">
-        <div class="sub-head"><h3>📋 <span id="posts-title">Posts &amp; Eligibility</span> <span class="hint">– one row per post; each has its own education, age and vacancies</span></h3></div>
-        <div id="posts-wrap"></div>
-        <button type="button" class="btn ghost add-row" id="add-post">＋ Add another post</button>
-        <datalist id="qual-list"></datalist>
-        <p class="hint" id="total-hint" style="margin-bottom:16px"></p>
+  <div class="adm-main">
+    <header class="adm-top">
+      <button type="button" class="icon-btn adm-burger" id="adm-burger" aria-label="Open menu"><i data-ic="menu" data-s="22"></i></button>
+      <div class="adm-title"><small>CONTROL CENTER</small><h1 id="adm-h1">Dashboard</h1></div>
+      <div class="adm-right">
+        <button type="button" class="btn sm" id="btn-new">＋ <span>Add New</span></button>
+        <span class="adm-uname" id="adm-uname">admin</span>
+        <span class="adm-avatar" id="adm-avatar">A</span>
+        <button type="button" class="btn ghost sm" id="btn-logout"><i data-ic="logout" data-s="16"></i><span>Logout</span></button>
       </div>
+    </header>
 
-      <!-- ===== Mode of selection ===== -->
-      <div class="form-grid" data-sec="select">
-        <div class="field full"><label>Mode of selection <span class="hint">(one stage per line, in order)</span></label><textarea name="selection" rows="4" placeholder="Written examination&#10;Physical test&#10;Document verification&#10;Medical examination"></textarea></div>
-      </div>
+    <main class="adm-content">
 
-      <!-- ===== Text & links ===== -->
-      <div class="form-grid">
-        <div class="field full"><label>Overview</label><textarea name="description" rows="3" placeholder="Short description…"></textarea></div>
-        <div class="field full" data-sec="how"><label><span id="lbl-how">How to Apply</span> <span class="hint">(one step per line)</span></label><textarea name="howto" rows="4"></textarea></div>
-        <div class="field"><label id="lbl-apply">Apply link</label><input name="applyLink" type="url" placeholder="https://"></div>
-        <div class="field"><label>Official notification – English (PDF link)</label><input name="notifLink" type="url" placeholder="https://"></div>
-        <div class="field"><label>Official notification – Hindi (PDF link)</label><input name="notifLinkHi" type="url" placeholder="https://"></div>
-        <div class="field"><label>Official website</label><input name="officialSite" type="url" placeholder="https://"></div>
-      </div>
+      <!-- ===== Dashboard ===== -->
+      <section class="view" id="view-dashboard" hidden></section>
 
-      <div class="sub-head"><h3>🗓 Other Important Dates</h3><button type="button" class="btn ghost sm" id="add-date">＋ Add Date</button></div>
-      <div id="dates-wrap"></div>
+      <!-- ===== All posts / Old jobs ===== -->
+      <section class="view" id="view-posts" hidden>
+        <div class="tool">
+          <input id="a-search" type="search" placeholder="Search title or organisation…">
+          <select id="a-cat"></select>
+          <select id="a-status">
+            <option value="">All status</option><option value="live">Live</option><option value="soon">Closing ≤ 7 days</option>
+            <option value="draft">Draft</option><option value="expired">Expired / Old</option>
+          </select>
+        </div>
+        <div class="flt-chips" id="flt-chips"></div>
+        <div class="table-wrap panel" style="padding:0">
+          <table class="t a-table">
+            <thead><tr><th>Title</th><th>Category</th><th>Posts</th><th>Last Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="a-body"></tbody>
+          </table>
+        </div>
+      </section>
 
-      <div style="margin-top:14px">
-        <label class="toggle"><input type="checkbox" name="featured"> ⭐ Pin to top (featured)</label>
-        <label class="toggle"><input type="checkbox" name="archived"> 🗂 Move to Old Jobs now (archive manually)</label>
-        <div class="field" style="max-width:260px"><label>Visibility</label><select name="status"><option value="published">Published (visible on site)</option><option value="draft">Draft (hidden)</option></select></div>
-      </div>
-    </div>
-    <div class="dlg-foot"><button type="button" class="btn ghost" data-close>Cancel</button><button class="btn" type="submit" id="btn-save">Save</button></div>
-  </form>
-</dialog>
+      <!-- ===== Categories / Tags / SEO / Settings ===== -->
+      <section class="view" id="view-categories" hidden></section>
+      <section class="view" id="view-tags" hidden></section>
+      <section class="view" id="view-seo" hidden></section>
 
-<!-- SETTINGS -->
-<dialog id="set-dialog">
-  <div class="dlg-head"><h2>Settings</h2><button type="button" class="icon-btn" data-close>✕</button></div>
-  <div class="dlg-body">
-    <div class="panel" style="box-shadow:none">
-      <h2>Change admin login</h2>
-      <div class="form-grid">
-        <div class="field"><label>New username</label><input id="s-user"></div>
-        <div class="field"><label>New password (min 8 chars)</label><input id="s-pass" type="password"></div>
-      </div>
-      <button class="btn sm" id="s-save-auth">Update login</button>
-    </div>
-    <div class="panel" style="box-shadow:none">
-      <h2>Backup &amp; restore</h2>
-      <p class="hint" style="margin-bottom:10px">Data lives in this browser only. Export a backup regularly and import it on another device.</p>
-      <button class="btn ghost sm" id="s-export">⬇ Export JSON</button>
-      <label class="btn ghost sm" style="cursor:pointer">⬆ Import JSON<input type="file" id="s-import" accept="application/json" hidden></label>
-    </div>
-    <div class="panel" style="box-shadow:none">
-      <h2>Clean up</h2>
-      <div class="tool" style="margin:0"><input id="s-days" type="number" min="1" value="90" style="max-width:120px"><span style="align-self:center">days – permanently delete expired posts older than this</span><button class="btn danger sm" id="s-purge">Delete old</button></div>
-      <button class="btn ghost sm" style="margin-top:12px" id="s-reset">Reset to default listings</button>
-    </div>
+      <section class="view" id="view-settings" hidden>
+        <div class="set-grid">
+          <div class="panel">
+            <h2>Change admin login</h2>
+            <div class="form-grid">
+              <div class="field"><label>New username</label><input id="s-user"></div>
+              <div class="field"><label>New password (min 8 chars)</label><input id="s-pass" type="password"></div>
+            </div>
+            <button class="btn sm" id="s-save-auth">Update login</button>
+          </div>
+          <div class="panel">
+            <h2>Backup &amp; restore</h2>
+            <p class="hint" style="margin-bottom:12px">Visitors see <b>jobs.json</b> from your GitHub repo. Click <b>Publish to GitHub</b> after every change, or use Export JSON and upload the file manually (rename it to jobs.json).</p>
+            <button class="btn sm" id="s-publish">🚀 Publish to GitHub</button>
+            <button class="btn ghost sm" id="s-ghreset">Reset GitHub token</button>
+            <button class="btn ghost sm" id="s-export">⬇ Export JSON</button>
+            <label class="btn ghost sm" style="cursor:pointer">⬆ Import JSON<input type="file" id="s-import" accept="application/json" hidden></label>
+          </div>
+          <div class="panel">
+            <h2>Clean up</h2>
+            <div class="tool" style="margin:0"><input id="s-days" type="number" min="1" value="90" style="max-width:120px"><span style="align-self:center">days – permanently delete expired posts older than this</span><button class="btn danger sm" id="s-purge">Delete old</button></div>
+            <button class="btn ghost sm" style="margin-top:14px" id="s-reset">Reset to default listings</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Create / edit post ===== -->
+      <section class="view" id="view-edit" hidden>
+        <form id="job-form" autocomplete="off">
+          <div class="edit-grid">
+
+            <div class="edit-main">
+
+              <div class="panel">
+                <div class="field">
+                  <label>What are you posting? *</label>
+                  <div class="type-pick" id="type-pick"></div>
+                  <input type="hidden" name="category" value="job">
+                  <p class="hint" id="type-hint"></p>
+                  <p class="notice" id="parent-note" hidden style="margin:10px 0 0;background:rgba(15,118,110,.1);color:#0f766e"></p>
+                  <p class="notice" id="type-change-note" hidden style="margin:10px 0 0;background:rgba(245,158,11,.15);color:#b45309"></p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field full"><label>Title *</label><input name="title" required placeholder="e.g. SSC CGL 2026 – Combined Graduate Level Examination"></div>
+                  <div class="field"><label>Organisation *</label><input name="org" required placeholder="Staff Selection Commission"></div>
+                  <div class="field"><label>State / Location</label><input name="state" value="All India" list="state-list"><datalist id="state-list"></datalist></div>
+                  <div class="field" data-sec="salary"><label>Salary / Pay Scale</label><input name="salary" placeholder="₹25,500 – ₹81,100"></div>
+                </div>
+
+                <!-- type specific details -->
+                <div class="form-grid">
+                  <div class="field" data-sec="stage"><label>Result stage</label><input name="stage" list="stage-list" placeholder="Prelims / Mains / Final / Cut-off"><datalist id="stage-list"><option>Prelims Result</option><option>Mains Result</option><option>Final Result</option><option>Merit List</option><option>Cut-off Marks</option><option>Score Card</option><option>Interview / DV Result</option></datalist></div>
+                  <div class="field" data-sec="result"><label>Result declared on</label><input name="resultDate" type="date"></div>
+                  <div class="field" data-sec="result"><label>Cut-off / Merit list link</label><input name="cutoffLink" type="url" placeholder="https://"></div>
+
+                  <div class="field" data-sec="admit"><label>Admit card release date</label><input name="admitDate" type="date"></div>
+                  <div class="field" data-sec="exam"><label>Exam date</label><input name="examDate" type="date"></div>
+                  <div class="field" data-sec="admit"><label>Exam city slip link</label><input name="slipLink" type="url" placeholder="https://"></div>
+
+                  <div class="field" data-sec="answer"><label>Answer key type</label><select name="keyType"><option value="">—</option><option>Provisional</option><option>Final</option></select></div>
+                  <div class="field" data-sec="answer"><label>Objection window starts</label><input name="objStart" type="date"></div>
+
+                  <div class="field" data-sec="syllabus"><label>Exam / Course name</label><input name="examName" placeholder="e.g. CUET PG 2026"></div>
+                  <div class="field full" data-sec="syllabus"><label>Exam pattern &amp; syllabus <span class="hint">(one point per line)</span></label><textarea name="pattern" rows="6" placeholder="Paper 1: General Awareness – 50 questions&#10;Paper 2: Reasoning – 50 questions"></textarea></div>
+
+                  <div class="field" data-sec="admission"><label>Course level</label><input name="courseLevel" list="level-list" placeholder="UG / PG / Diploma"><datalist id="level-list"><option>UG</option><option>PG</option><option>Diploma</option><option>Certificate</option><option>PhD</option><option>Integrated</option></datalist></div>
+                  <div class="field" data-sec="admission"><label>Session / Batch</label><input name="session" placeholder="2026-27"></div>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h2>📅 Dates</h2>
+                <div class="form-grid">
+                  <div class="field" data-sec="start"><label>Application start date</label><input name="startDate" type="date"></div>
+                  <div class="field"><label id="lbl-last">Last Date</label><input name="lastDate" type="date"><span class="hint" id="hint-last"></span></div>
+                </div>
+                <div class="sub-head"><h3>Other important dates</h3><button type="button" class="btn ghost sm" id="add-date">＋ Add Date</button></div>
+                <div id="dates-wrap"></div>
+              </div>
+
+              <div class="panel" data-sec="fee">
+                <div class="sub-head">
+                  <h2 style="margin:0">💰 Application Fee <span class="hint">– category-wise (₹). 0 = free, blank = not applicable</span></h2>
+                  <div class="fee-all"><input id="fee-all" placeholder="Same for all, e.g. 100"><button type="button" class="btn ghost sm" id="fee-fill">Fill empty</button></div>
+                </div>
+                <div class="fee-grid" id="fee-grid"></div>
+                <div class="form-grid">
+                  <div class="field"><label>Payment mode</label><input name="fee_mode" placeholder="Online – UPI / Net Banking / Card"></div>
+                  <div class="field"><label>Fee note</label><input name="fee_note" placeholder="Fee once paid is non-refundable"></div>
+                  <div class="field full"><label>Or write fee as free text <span class="hint">(used only when no category amounts above)</span></label><input name="fee_text" placeholder="Gen/OBC ₹100 · SC/ST/Women ₹0"></div>
+                </div>
+              </div>
+
+              <div class="panel" data-sec="age">
+                <h2>🎂 Age Limit <span class="hint">– min / max age is set per post below</span></h2>
+                <div class="form-grid">
+                  <div class="field"><label>Age calculated as on</label><input name="ageAsOn" type="date"></div>
+                  <div class="field"><label>Age relaxation note</label><input name="ageNote" placeholder="OBC 3 yrs, SC/ST 5 yrs, PwBD 10 yrs as per rules"></div>
+                </div>
+              </div>
+
+              <div class="panel" data-sec="posts">
+                <div class="sub-head"><h2 style="margin:0">📋 <span id="posts-title">Post &amp; Vacancy Details</span> <span class="hint">– one row per post; each has its own education, age and vacancies</span></h2></div>
+                <div id="posts-wrap"></div>
+                <button type="button" class="btn ghost add-row" id="add-post">＋ Add another post</button>
+                <datalist id="qual-list"></datalist>
+                <p class="hint" id="total-hint"></p>
+              </div>
+
+              <div class="panel" data-sec="select">
+                <h2>✅ Mode of Selection</h2>
+                <div class="field" style="margin:0"><label>One stage per line, in order</label><textarea name="selection" rows="4" placeholder="Written examination&#10;Physical test&#10;Document verification&#10;Medical examination"></textarea></div>
+              </div>
+
+              <div class="panel">
+                <h2>📝 Content &amp; Links</h2>
+                <div class="form-grid">
+                  <div class="field full"><label>Overview</label><textarea name="description" rows="4" placeholder="Short description…"></textarea></div>
+                  <div class="field full" data-sec="how"><label><span id="lbl-how">How to Apply</span> <span class="hint">(one step per line)</span></label><textarea name="howto" rows="4"></textarea></div>
+                  <div class="field"><label id="lbl-apply">Apply link</label><input name="applyLink" type="url" placeholder="https://"></div>
+                  <div class="field"><label>Official notification – English (PDF link)</label><input name="notifLink" type="url" placeholder="https://"></div>
+                  <div class="field"><label>Official notification – Hindi (PDF link)</label><input name="notifLinkHi" type="url" placeholder="https://"></div>
+                  <div class="field"><label>Official website</label><input name="officialSite" type="url" placeholder="https://"></div>
+                </div>
+              </div>
+
+              <div class="edit-bar">
+                <button type="button" class="btn ghost" id="btn-cancel">Cancel</button>
+                <button class="btn" type="submit" id="btn-save">Save</button>
+              </div>
+            </div>
+
+            <aside class="edit-side">
+              <div class="panel">
+                <h2>Publish</h2>
+                <div class="field"><label>Visibility</label><select name="status"><option value="published">Published (visible on site)</option><option value="draft">Draft (hidden)</option></select></div>
+                <label class="toggle"><input type="checkbox" name="featured"> ⭐ Pin to top (featured)</label>
+                <label class="toggle" style="margin-bottom:0"><input type="checkbox" name="archived"> 🗂 Move to Old Jobs now</label>
+              </div>
+
+              <div class="panel seo-panel">
+                <div class="seo-head"><h2>Live SEO Analyzer</h2><span class="seo-score s-low" id="seo-score">Score: 0/100</span></div>
+                <div class="seo-bar"><i id="seo-bar"></i></div>
+
+                <div class="field"><label>Focus keyword</label><input name="focusKw" placeholder="e.g. Bank of Baroda Recruitment"></div>
+                <div class="field"><label>SEO title <span class="hint" id="cnt-title">0 / 60</span></label><input name="seoTitle" placeholder="50–60 characters"></div>
+                <div class="field"><label>URL slug <span class="hint" id="slug-prev"></span></label><input name="slug" placeholder="bank-of-baroda-recruitment-2026"></div>
+                <div class="field"><label>Meta description <span class="hint" id="cnt-meta">0 / 160</span></label><textarea name="metaDesc" rows="3" placeholder="120–160 characters"></textarea></div>
+                <button type="button" class="btn ghost sm" id="seo-auto" style="width:100%;margin-bottom:14px">✨ Auto-generate SEO fields</button>
+
+                <div class="seo-checks" id="seo-checks"></div>
+              </div>
+            </aside>
+
+          </div>
+        </form>
+      </section>
+
+    </main>
   </div>
-</dialog>
+</div>
 
 <div class="toast" id="toast"></div>
 <script src="app.js"></script>

@@ -244,7 +244,13 @@ const JP = (() => {
     ];
   }
 
+  /* Public visitors read jobs.json (same data for everyone).
+     The admin page keeps a working copy in localStorage and publishes it to jobs.json. */
+  const IS_ADMIN = /admin/i.test(location.pathname);
+  let CACHE = null;
+
   function loadAll() {
+    if (!IS_ADMIN && CACHE) return CACHE;
     try {
       const raw = localStorage.getItem(KEY);
       if (raw) return JSON.parse(raw);
@@ -325,6 +331,10 @@ const JP = (() => {
     <header class="site-header"><div class="container nav-row">
       <a class="logo" href="index.html"><span class="logo-mark">CG</span><span>${SITE.name} <b>${SITE.ver}</b></span></a>
       <nav class="nav" id="nav">${links.map(l => `<a href="${l[0]}" class="${l[2] === active ? 'active' : ''}">${l[1]}</a>`).join('')}</nav>
+      <form class="hsearch" id="hsearch" role="search">
+        <input name="q" type="search" placeholder="Search jobs…" aria-label="Search jobs" autocomplete="off">
+        <button type="submit" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+      </form>
       <button class="icon-btn" id="theme-btn" title="Toggle dark mode">🌓</button>
       <button class="icon-btn menu-toggle" id="menu-btn" aria-label="Menu">☰</button>
     </div></header>`;
@@ -333,6 +343,9 @@ const JP = (() => {
       <div><b>${SITE.name} ${SITE.ver}</b> – ${SITE.tagline}<br>Always verify details on the official website before applying.</div>
       <div><a href="index.html">Home</a><a href="old-jobs.html">Old Jobs</a><a href="admin.html">Admin</a></div>
     </div></footer>`;
+    const hs = document.getElementById('hsearch');
+    hs.q.value = new URLSearchParams(location.search).get('q') || '';
+    hs.onsubmit = e => { e.preventDefault(); location.href = 'jobs.html?q=' + encodeURIComponent(hs.q.value.trim()); };
     document.getElementById('menu-btn').onclick = () => document.getElementById('nav').classList.toggle('open');
     document.getElementById('theme-btn').onclick = () => {
       const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -356,7 +369,6 @@ const JP = (() => {
     ].map(s => `<div class="stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 
     document.getElementById('quick').innerHTML = QUICK_QUALS.map(q => `<a href="jobs.html?qual=${encodeURIComponent(q)}">${esc(q)}</a>`).join('');
-    document.getElementById('hero-search').onsubmit = e => { e.preventDefault(); location.href = 'jobs.html?q=' + encodeURIComponent(e.target.q.value); };
 
     const soon = l.filter(j => j.category === 'job' && daysLeft(j) !== null && daysLeft(j) <= 7).sort((a, b) => a.lastDate.localeCompare(b.lastDate));
     const soonEl = document.getElementById('closing');
@@ -397,10 +409,15 @@ const JP = (() => {
 
   function initPost() {
     layout('');
-    const j = byId(qs.get('id'));
+    const j = byId(qs.get('id')) || (qs.get('s') ? loadAll().find(x => x.slug === qs.get('s')) : null);
     const root = document.getElementById('post');
     if (!j || j.status === 'draft') { root.innerHTML = '<div class="panel empty">This post was not found. <a href="index.html" style="color:var(--primary);font-weight:700">Go home</a></div>'; return; }
-    document.title = j.title + ' – ' + SITE.name + ' ' + SITE.ver;
+    document.title = (j.seoTitle || (j.title + ' – ' + SITE.name + ' ' + SITE.ver));
+    if (j.metaDesc || j.description) {
+      let m = document.querySelector('meta[name=description]');
+      if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); }
+      m.content = j.metaDesc || String(j.description).slice(0, 160);
+    }
     const T = TYPES[j.category] || TYPES.job;
     const c = cat(j.category), t = total(j), exp = isExpired(j), dl = daysLeft(j);
     const posts = j.posts || [];
@@ -508,7 +525,18 @@ const JP = (() => {
   }
 
   /* ---------- boot ---------- */
-  document.addEventListener('DOMContentLoaded', () => {
+  const fetchJobs = () => fetch('jobs.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(r => r.ok ? r.json() : null)
+    .then(d => Array.isArray(d) ? d : null)
+    .catch(() => null);
+
+  // public: load jobs.json | admin: if this browser has no data yet, start from the live jobs.json
+  const ready = IS_ADMIN
+    ? (localStorage.getItem(KEY) ? Promise.resolve() : fetchJobs().then(d => { if (d) saveAll(d); }))
+    : fetchJobs().then(d => { CACHE = d; });
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await ready;
     const p = document.body.dataset.page;
     if (p === 'home') initHome();
     else if (p === 'list') initList(false);
@@ -516,5 +544,5 @@ const JP = (() => {
     else if (p === 'post') initPost();
   });
 
-  return { KEY, CATS, QUALS, TYPES, FEE_KEYS, VAC_KEYS, feeSummary, fmtFee, ageText, loadAll, saveAll, seed, uid, esc, fmt, today, addDays, total, quals, isExpired, daysLeft, statusBadge, cat, safeUrl };
+  return { ready, KEY, CATS, QUALS, TYPES, FEE_KEYS, VAC_KEYS, feeSummary, fmtFee, ageText, loadAll, saveAll, seed, uid, esc, fmt, today, addDays, total, quals, isExpired, daysLeft, statusBadge, cat, safeUrl };
 })();
