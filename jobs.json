@@ -541,7 +541,7 @@
       }
     ],
     "createdAt": 1794889800000,
-    "updatedAt": 1796025858636,
+    "updatedAt": 1796030010699,
     "posted": "2026-11-17",
     "ageNote": "Age limit is post-specific – see Advertisement No. 84/2026. Relaxation as per applicable Government rules.",
     "ageAsOn": "",
@@ -574,15 +574,15 @@
     "state": "All India",
     "startDate": "2026-11-05",
     "lastDate": "2026-12-04",
-    "fee": "",
+    "fee": "Gen/OBC/EWS ₹500 · SC/ST/Women/PwBD ₹250",
     "fees": {
       "gen": "500",
       "obc": "500",
       "ews": "500",
       "sc": "250",
       "st": "250",
-      "ph": "250",
       "women": "250",
+      "ph": "250",
       "mode": "Online",
       "note": "Refund after appearing in the Stage 1 CBT: ₹400 (General / OBC / EWS) and ₹250 (SC / ST / PwD / Female), as per the official conditions."
     },
@@ -617,9 +617,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Laboratory Assistant Grade III",
@@ -629,9 +629,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Staff and Welfare Inspector",
@@ -641,9 +641,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Public Prosecutor",
@@ -653,9 +653,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Chief Law Assistant",
@@ -665,9 +665,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Senior Publicity Inspector",
@@ -677,9 +677,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Scientific Assistant (Training)",
@@ -689,16 +689,32 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       }
     ],
     "createdAt": 1793853000000,
-    "updatedAt": 1793853000000,
+    "updatedAt": 1796029955369,
     "posted": "2026-11-05",
     "ageAsOn": "2027-01-01",
-    "ageNote": "Age 18 – 40 years depending on the post. Upper-age relaxation for reserved categories as per Government rules."
+    "ageNote": "Age 18 – 40 years depending on the post. Upper-age relaxation for reserved categories as per Government rules.",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "RRB Isolated Categories Recruitment 2026 (CEN 09/2026)",
+    "seoTitle": "RRB Isolated Categories Recruitment 2026 (CEN 09/2026) –...",
+    "slug": "rrb-isolated-categories-recruitment-2026-cen-09-2026",
+    "metaDesc": "RRB Isolated Categories Recruitment 2026 (CEN 09/2026): Railway Recruitment Boards (RRB). 191 vacancies. Last date 04 Dec 2026. Check eligibility, age..."
   },
   {
     "id": "jmx1rzxvs2esr",
@@ -712,14 +728,16 @@
     "state": "Uttar Pradesh",
     "startDate": "2026-11-10",
     "lastDate": "2026-12-01",
-    "fee": "",
+    "fee": "Gen/OBC/EWS/SC/ST/PwBD ₹25",
     "fees": {
       "gen": "25",
       "obc": "25",
       "ews": "25",
       "sc": "25",
       "st": "25",
-      "ph": "25"
+      "ph": "25",
+      "mode": "",
+      "note": ""
     },
     "salary": "",
     "description": "UPSSSC invites applications for 1,784 Intermediate (12th) level posts. All posts need Intermediate or equivalent; some posts also need a CCC certificate or 3 years of agriculture experience. A valid UPSSSC PET 2025 scorecard is mandatory.",
@@ -744,9 +762,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Gram Vikas Adhikari (Samaj Kalyan)",
@@ -756,9 +774,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Vanijya Kar Sangrah Amin",
@@ -768,9 +786,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Bhumi Arjan Amin",
@@ -780,9 +798,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Samaj Kalyan Paryavekshak",
@@ -792,9 +810,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Bhandar Pal evam Lipik",
@@ -804,9 +822,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Sahkari Krishi Paryavekshak",
@@ -816,9 +834,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Saraniyak",
@@ -828,9 +846,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Grihmata",
@@ -840,9 +858,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Farm Lipik",
@@ -852,9 +870,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Bhandar Pal evam Lipik (Special Selection)",
@@ -864,9 +882,9 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       },
       {
         "name": "Bikri Karta",
@@ -876,16 +894,32 @@
         "qualStyle": "bullet",
         "ageMin": "",
         "ageMax": "",
-        "age": "",
         "pay": "",
-        "vac": {}
+        "vac": {},
+        "age": ""
       }
     ],
     "createdAt": 1792211400000,
-    "updatedAt": 1792211400000,
+    "updatedAt": 1796029962508,
     "posted": "2026-10-17",
     "ageAsOn": "2026-07-01",
-    "ageNote": "Minimum age 18 – 21 years and maximum age 30 – 40 years depending on the post. Relaxation as per UPSSSC rules."
+    "ageNote": "Minimum age 18 – 21 years and maximum age 30 – 40 years depending on the post. Relaxation as per UPSSSC rules.",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "UPSSSC Inter Level Recruitment 2026 (Adv. 26-Exam/2026)",
+    "seoTitle": "UPSSSC Inter Level Recruitment 2026 (Adv. 26-Exam/2026)...",
+    "slug": "upsssc-inter-level-recruitment-2026-adv-26-exam-2026",
+    "metaDesc": "UPSSSC Inter Level Recruitment 2026 (Adv. 26-Exam/2026): Uttar Pradesh Subordinate Service Selection Commission (UPSSSC). 1,784 vacancies. Last date 01 Dec..."
   },
   {
     "id": "jmx1rzxvtdf5k",
@@ -921,10 +955,26 @@
     ],
     "posts": [],
     "createdAt": 1795840200000,
-    "updatedAt": 1795840200000,
+    "updatedAt": 1796029966804,
     "posted": "2026-11-28",
     "admitDate": "2026-11-28",
-    "examDate": "2026-12-06"
+    "examDate": "2026-12-06",
+    "ageAsOn": "",
+    "ageNote": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "IBPS RRB Clerk (Office Assistant) Prelims Admit Card 2026",
+    "seoTitle": "IBPS RRB Clerk (Office Assistant) Prelims Admit Card...",
+    "slug": "ibps-rrb-clerk-office-assistant-prelims-admit-card-2026",
+    "metaDesc": "IBPS RRB Clerk (Office Assistant) Prelims Admit Card 2026: Institute of Banking Personnel Selection (IBPS). Last date 13 Dec 2026. Check eligibility, age..."
   },
   {
     "id": "jmx1rzxvtmhf3",
@@ -956,10 +1006,26 @@
     ],
     "posts": [],
     "createdAt": 1795667400000,
-    "updatedAt": 1795667400000,
+    "updatedAt": 1796029986093,
     "posted": "2026-11-26",
     "admitDate": "2026-11-26",
-    "examDate": "2026-12-01"
+    "examDate": "2026-12-01",
+    "ageAsOn": "",
+    "ageNote": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "RSSB CET Senior Secondary (12th Level) Admit Card 2026",
+    "seoTitle": "RSSB CET Senior Secondary (12th Level) Admit Card 2026",
+    "slug": "rssb-cet-senior-secondary-12th-level-admit-card-2026",
+    "metaDesc": "RSSB CET Senior Secondary (12th Level) Admit Card 2026: Rajasthan Staff Selection Board (RSSB). Last date 03 Dec 2026. Check eligibility, age limit, fee,..."
   },
   {
     "id": "jmx1rzxvt8vpf",
@@ -991,10 +1057,26 @@
     ],
     "posts": [],
     "createdAt": 1794198600000,
-    "updatedAt": 1794198600000,
+    "updatedAt": 1796029975477,
     "posted": "2026-11-09",
     "admitDate": "2026-11-09",
-    "examDate": "2026-11-21"
+    "examDate": "2026-11-21",
+    "ageAsOn": "",
+    "ageNote": "",
+    "slipLink": "",
+    "stage": "",
+    "resultDate": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "IBPS RRB PO (Officer Scale-I) Prelims Admit Card 2026",
+    "seoTitle": "IBPS RRB PO (Officer Scale-I) Prelims Admit Card 2026 –...",
+    "slug": "ibps-rrb-po-officer-scale-i-prelims-admit-card-2026",
+    "metaDesc": "IBPS RRB PO (Officer Scale-I) Prelims Admit Card 2026: Institute of Banking Personnel Selection (IBPS). Last date 22 Nov 2026. Check eligibility, age limit,..."
   },
   {
     "id": "jmx1rzxvtmg4e",
@@ -1030,10 +1112,26 @@
     ],
     "posts": [],
     "createdAt": 1794457800000,
-    "updatedAt": 1794457800000,
+    "updatedAt": 1796029982080,
     "posted": "2026-11-12",
     "stage": "CBT Result & Cut-off",
-    "resultDate": "2026-11-12"
+    "resultDate": "2026-11-12",
+    "ageAsOn": "",
+    "ageNote": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "RRB Group D Result 2026 (CEN 09/2025)",
+    "seoTitle": "RRB Group D Result 2026 (CEN 09/2025) – CBT Result &...",
+    "slug": "rrb-group-d-result-2026-cen-09-2025",
+    "metaDesc": "RRB Group D Result 2026 (CEN 09/2025): Railway Recruitment Boards (RRB). Check eligibility, age limit, fee, selection process and apply link on Career Group."
   },
   {
     "id": "jmx1rzxvt76m3",
@@ -1069,10 +1167,26 @@
     ],
     "posts": [],
     "createdAt": 1794976200000,
-    "updatedAt": 1794976200000,
+    "updatedAt": 1796029971125,
     "posted": "2026-11-18",
     "stage": "Prelims Result",
-    "resultDate": "2026-11-18"
+    "resultDate": "2026-11-18",
+    "ageAsOn": "",
+    "ageNote": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "SBI Clerk Prelims Result 2026 (CRPD/CR/2026-27/17)",
+    "seoTitle": "SBI Clerk Prelims Result 2026 (CRPD/CR/2026-27/17) –...",
+    "slug": "sbi-clerk-prelims-result-2026-crpd-cr-2026-27-17",
+    "metaDesc": "SBI Clerk Prelims Result 2026 (CRPD/CR/2026-27/17): State Bank of India. Check eligibility, age limit, fee, selection process and apply link on Career Group."
   },
   {
     "id": "jmx1rzxvt116e",
@@ -1104,15 +1218,31 @@
     ],
     "posts": [],
     "createdAt": 1795408200000,
-    "updatedAt": 1795408200000,
+    "updatedAt": 1796029989005,
     "posted": "2026-11-23",
     "stage": "Written Exam Result & Cut-off",
-    "resultDate": "2026-11-23"
+    "resultDate": "2026-11-23",
+    "ageAsOn": "",
+    "ageNote": "",
+    "admitDate": "",
+    "examDate": "",
+    "slipLink": "",
+    "cutoffLink": "",
+    "keyType": "",
+    "objStart": "",
+    "examName": "",
+    "pattern": "",
+    "courseLevel": "",
+    "session": "",
+    "focusKw": "UPSSSC Excise Constable Result 2026 (Adv. 08-Exam/2026)",
+    "seoTitle": "UPSSSC Excise Constable Result 2026 (Adv. 08-Exam/2026)...",
+    "slug": "upsssc-excise-constable-result-2026-adv-08-exam-2026",
+    "metaDesc": "UPSSSC Excise Constable Result 2026 (Adv. 08-Exam/2026): Uttar Pradesh Subordinate Service Selection Commission (UPSSSC). Check eligibility, age limit, fee,..."
   },
   {
     "id": "jmx1se8pbva5b",
     "createdAt": 1795953587087,
-    "updatedAt": 1796025295962,
+    "updatedAt": 1796029992089,
     "category": "job",
     "parentId": "",
     "fee": "",
@@ -1234,15 +1364,15 @@
     "pattern": "",
     "courseLevel": "",
     "session": "",
-    "focusKw": "",
-    "seoTitle": "",
-    "slug": "bhel-bharat-heavy-electricals-limited",
-    "metaDesc": ""
+    "focusKw": "BHEL",
+    "seoTitle": "BHEL - Bharat Heavy Electricals Limited | Career Group",
+    "slug": "bhel",
+    "metaDesc": "BHEL: Bharat Heavy Electricals Limited. 40 vacancies. Last date 10 Dec 2026. Check eligibility, age limit, fee, selection process and apply link on Career..."
   },
   {
     "id": "jmx1t13lem853",
     "createdAt": 1795954653554,
-    "updatedAt": 1796025229555,
+    "updatedAt": 1796029995288,
     "category": "job",
     "parentId": "",
     "fee": "Gen/OBC/EWS ₹1,072 · SC/ST/PwBD/Ex-SM ₹472",
@@ -1394,10 +1524,10 @@
     "pattern": "",
     "courseLevel": "",
     "session": "",
-    "focusKw": "",
-    "seoTitle": "",
-    "slug": "bhel-supervisor-trainee-2027-recruitment",
-    "metaDesc": ""
+    "focusKw": "BHEL SUPERVISOR TRAINEE",
+    "seoTitle": "BHEL SUPERVISOR TRAINEE – 2027 RECRUITMENT | Career Group",
+    "slug": "bhel-supervisor-trainee",
+    "metaDesc": "BHEL SUPERVISOR TRAINEE: BHARAT HEAVY ELECTRICALS LIMITED. 215 vacancies. Last date 28 Dec 2026. Check eligibility, age limit, fee, selection process and..."
   },
   {
     "id": "jmx2y503ipnqr",
