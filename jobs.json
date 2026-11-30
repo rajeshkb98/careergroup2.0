@@ -1027,7 +1027,7 @@
   {
     "id": "jmx1se8pbva5b",
     "createdAt": 1795953587087,
-    "updatedAt": 1796022252425,
+    "updatedAt": 1796025250971,
     "category": "job",
     "parentId": "",
     "fee": "",
@@ -1122,7 +1122,7 @@
     "status": "published",
     "featured": true,
     "archived": false,
-    "title": "Bharat Heavy Electricals Limited",
+    "title": "BHEL - Bharat Heavy Electricals Limited",
     "org": "Bharat Heavy Electricals Limited",
     "state": "BHEL Thirumayam",
     "salary": "",
@@ -1151,13 +1151,13 @@
     "session": "",
     "focusKw": "",
     "seoTitle": "",
-    "slug": "",
+    "slug": "bhel-bharat-heavy-electricals-limited",
     "metaDesc": ""
   },
   {
     "id": "jmx1t13lem853",
     "createdAt": 1795954653554,
-    "updatedAt": 1796023475043,
+    "updatedAt": 1796025229555,
     "category": "job",
     "parentId": "",
     "fee": "Gen/OBC/EWS ₹1,072 · SC/ST/PwBD/Ex-SM ₹472",
@@ -1282,7 +1282,7 @@
     "status": "published",
     "featured": true,
     "archived": false,
-    "title": "SUPERVISOR TRAINEE – 2027 RECRUITMENT",
+    "title": "BHEL SUPERVISOR TRAINEE – 2027 RECRUITMENT",
     "org": "BHARAT HEAVY ELECTRICALS LIMITED",
     "state": "Trichy, Ranipet, Hyderabad, Bangalore, Haridwar, Bhopal, Vizag, Jhansi, Jagdishpur & Power Sector Sites",
     "salary": "",
@@ -1311,7 +1311,7 @@
     "session": "",
     "focusKw": "",
     "seoTitle": "",
-    "slug": "",
+    "slug": "bhel-supervisor-trainee-2027-recruitment",
     "metaDesc": ""
   },
   {
