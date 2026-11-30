@@ -159,3 +159,41 @@
   .pstep{min-width:140px}
   .set-grid{grid-template-columns:1fr}
 }
+
+/* ---------- publish button, live pill spacing, toast ---------- */
+#btn-publish{position:relative}
+#btn-publish.dirty{box-shadow:0 0 0 3px rgba(245,158,11,.35)}
+.pub-dot{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#f59e0b;border:2px solid var(--surface)}
+.pub-dot[hidden]{display:none}
+.adm-content{padding-bottom:64px}
+.edit-bar{bottom:56px}
+body .toast{bottom:64px}
+.rules-box{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.78rem;overflow-x:auto;white-space:pre}
+
+/* ---------- category add form ---------- */
+.cat-add{margin-bottom:16px}
+.cat-add-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cat-add-row #nc-icon{width:64px;text-align:center;font-size:1.2rem}
+.cat-add-row #nc-name{flex:1;min-width:200px}
+.cat-add-row #nc-color{width:46px;height:40px;padding:2px;border-radius:10px;cursor:pointer}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* ---------- visitor stats ---------- */
+.chart-row{grid-template-columns:1.1fr 1fr}
+.dtitle{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.dtitle h3{margin:0}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;padding:5px 12px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--teal-soft);color:var(--primary)}
+.tbar{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,2fr) auto;gap:12px;align-items:center;padding:7px 0;font-size:.88rem}
+.tbar a{font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbar .bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.tbar .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.tbar b{min-width:40px;text-align:right}
+.lchart{width:100%;height:auto;display:block}
+.lchart text{fill:var(--muted);font-size:11px}
+.lchart .gl{stroke:var(--border);stroke-width:1}
+.lchart .la{fill:var(--primary-2);opacity:.16}
+.lchart .ll{fill:none;stroke:var(--primary);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.lchart circle{fill:var(--primary)}
+@media (max-width:900px){.chart-row{grid-template-columns:1fr}.tbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}}

@@ -1,0 +1,41 @@
+{
+  "categories": [
+    {
+      "id": "job",
+      "label": "Latest Jobs",
+      "icon": "💼",
+      "color": "var(--c-job)"
+    },
+    {
+      "id": "admit",
+      "label": "Admit Card",
+      "icon": "🎫",
+      "color": "var(--c-admit)"
+    },
+    {
+      "id": "result",
+      "label": "Results",
+      "icon": "🏆",
+      "color": "var(--c-result)"
+    },
+    {
+      "id": "answer",
+      "label": "Answer Key",
+      "icon": "🗝️",
+      "color": "var(--c-answer)"
+    },
+    {
+      "id": "syllabus",
+      "label": "Syllabus",
+      "icon": "📘",
+      "color": "var(--c-syllabus)"
+    },
+    {
+      "id": "admission",
+      "label": "Admission",
+      "icon": "🎓",
+      "color": "var(--c-admission)"
+    }
+  ],
+  "statsDb": ""
+}

@@ -118,21 +118,35 @@
   const scCls = n => n >= 75 ? 's-good' : n >= 45 ? 's-mid' : 's-low';
 
   /* ---------- app shell / routing ---------- */
-  const ROUTES = { dashboard: 'Dashboard', posts: 'All Posts', old: 'Old Jobs', new: 'Add New Post', edit: 'Edit Post', categories: 'Categories', tags: 'Tags', seo: 'SEO Report', settings: 'Settings' };
+  const ROUTES = { dashboard: 'Dashboard', posts: 'All Posts', old: 'Old Jobs', new: 'Add New Job', edit: 'Edit Post', categories: 'Categories', tags: 'Tags', seo: 'SEO Report', settings: 'Settings' };
   const VIEW_OF = { old: 'posts', new: 'edit', edit: 'edit' };
   let pendingSeed = null;
+  let returnHash = ''; // where to go after saving (set when a post is opened from the SEO report)
   let filt = { q: '', cat: '', st: '' };
 
   async function showApp() {
     $('#login-view').hidden = true; $('#admin-view').hidden = false;
     const a = await getAuth(); $('#adm-uname').textContent = a.user; $('#adm-avatar').textContent = (a.user[0] || 'A').toUpperCase();
-    $('#a-cat').innerHTML = '<option value="">All categories</option>' + CATS.map(c => `<option value="${c.id}">${c.label}</option>`).join('');
-    $('#type-pick').innerHTML = CATS.map(c => `<button type="button" data-t="${c.id}">${c.icon} ${c.label}</button>`).join('');
+    renderCatUI();
     $('#fee-grid').innerHTML = FEE_KEYS.map(k => `<div class="field"><label>${k[1]}</label><input data-fee="${k[0]}" inputmode="decimal" placeholder="₹"></div>`).join('');
     $('#qual-list').innerHTML = QUALS.map(q => `<option value="${esc(q)}">`).join('');
     icons();
+    updPub(); updLive();
     if (!location.hash || location.hash === '#') location.hash = '#/dashboard';
     route();
+  }
+
+  /* category-driven UI: sub menu, filter dropdown, type picker (re-rendered whenever categories change) */
+  function renderCatUI() {
+    const keep = $('#a-cat').value;
+    $('#a-cat').innerHTML = '<option value="">All categories</option>' + CATS.map(c => `<option value="${esc(c.id)}">${esc(c.label)}</option>`).join('');
+    $('#a-cat').value = keep;
+    $('#type-pick').innerHTML = CATS.map(c => `<button type="button" data-t="${esc(c.id)}">${c.icon} ${esc(c.label)}</button>`).join('');
+    $('#subnav').innerHTML =
+      `<a href="#/posts" data-route="posts" data-cat=""><span>All Posts</span><em class="nbadge" data-badge="all"></em></a>` +
+      `<a href="#/new" data-route="new"><span>Add New Job</span></a>` +
+      CATS.filter(c => c.id !== 'job').map(c => `<a href="#/posts?cat=${encodeURIComponent(c.id)}" data-route="posts" data-cat="${esc(c.id)}"><span>${c.icon} ${esc(c.label)}</span><em class="nbadge" data-cbadge="${esc(c.id)}"></em></a>`).join('') +
+      `<a href="#/categories" data-route="categories"><span>＋ Manage Categories</span></a>`;
   }
 
   function parseHash() {
@@ -145,16 +159,20 @@
     $$('.view').forEach(v => { v.hidden = true; });
     const vid = VIEW_OF[r.name] || r.name;
     $('#view-' + vid).hidden = false;
-    $('#adm-h1').textContent = r.name === 'edit' ? (r.id ? 'Edit Post' : 'Add New Post') : ROUTES[r.name];
+    const catQ = r.name === 'posts' ? r.q.get('cat') : '';
+    $('#adm-h1').textContent = r.name === 'edit' ? (r.id ? 'Edit Post' : 'Add New Job') : (catQ && CATS.some(c => c.id === catQ)) ? cat(catQ).label : ROUTES[r.name];
     document.title = $('#adm-h1').textContent + ' – Career Group 2.0 Admin';
-    $$('.adm-nav a[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === (r.name === 'edit' ? 'new' : r.name)));
-    if (['posts', 'new', 'edit', 'categories', 'tags'].includes(r.name)) $('#grp-posts').classList.add('open');
+    const from = r.name === 'edit' && ROUTES[r.q.get('from')] && r.q.get('from') !== 'edit' ? r.q.get('from') : '';
+    returnHash = from ? '#/' + from : '';
+    const rn = r.name === 'edit' ? (from || (r.id ? 'posts' : 'new')) : r.name;
+    $$('.adm-nav a[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === rn && (rn !== 'posts' || (a.dataset.cat || '') === (r.name === 'posts' ? (r.q.get('cat') || '') : ''))));
+    if (['posts', 'new', 'edit', 'categories'].includes(r.name) && !from) $('#grp-posts').classList.add('open');
     closeDrawer();
     window.scrollTo(0, 0);
     badges();
-    if (r.name === 'dashboard') renderDashboard();
-    if (r.name === 'posts') { filt = { q: r.q.get('q') || '', cat: r.q.get('cat') || '', st: r.q.get('st') || '' }; syncFilters(); renderTable(); }
-    if (r.name === 'old') { filt = { q: r.q.get('q') || '', cat: r.q.get('cat') || '', st: 'expired' }; syncFilters(); renderTable(); }
+    if (r.name === 'dashboard') { renderDashboard(); loadStatsFor('dashboard'); }
+    if (r.name === 'posts') { filt = { q: r.q.get('q') || '', cat: r.q.get('cat') || '', st: r.q.get('st') || '' }; syncFilters(); renderTable(); loadStatsFor('posts'); }
+    if (r.name === 'old') { filt = { q: r.q.get('q') || '', cat: r.q.get('cat') || '', st: 'expired' }; syncFilters(); renderTable(); loadStatsFor('posts'); }
     if (r.name === 'categories') renderCategories();
     if (r.name === 'tags') renderTags();
     if (r.name === 'seo') renderSeo();
@@ -173,6 +191,7 @@
     const all = loadAll();
     $$('[data-badge=all]').forEach(e => { e.textContent = all.length || ''; });
     $$('[data-badge=old]').forEach(e => { e.textContent = all.filter(j => j.status !== 'draft' && isExpired(j)).length || ''; });
+    CATS.forEach(c => { const n = all.filter(j => j.category === c.id).length; $$(`[data-cbadge="${c.id}"]`).forEach(e => { e.textContent = n || ''; }); });
   }
 
   /* mobile drawer */
@@ -184,6 +203,67 @@
   $('#adm-side').addEventListener('click', e => { if (e.target.closest('a[href]')) closeDrawer(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
   $('#btn-new').onclick = () => { location.hash = '#/new'; };
+
+  /* ---------- visitor stats (views, trending graph, live) ---------- */
+  let STATS = null, STATS_ERR = false, LIVE_N = null, trendMode = '7';
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const dLabel = k => `${+k.slice(6)} ${MON[+k.slice(4, 6) - 1]}`;
+  const dayList = n => Array.from({ length: n }, (_, i) => JP.dayKey(n - 1 - i)); // oldest -> today
+  const jobStat = id => (STATS && STATS.jobs && STATS.jobs[JP.fbKey(id)]) || null;
+  const viewsAll = id => (jobStat(id) || {}).total || 0;
+  const views7 = id => { const s = jobStat(id); return s && s.day ? dayList(7).reduce((a, k) => a + (s.day[k] || 0), 0) : 0; };
+  const vcell = j => {
+    if (!JP.statsEnabled() || STATS_ERR) return '—';
+    if (!STATS) return '…';
+    const n = viewsAll(j.id);
+    return n ? `<b>${n.toLocaleString('en-IN')}</b><br><small>${views7(j.id).toLocaleString('en-IN')} in 7 days</small>` : '0';
+  };
+  const spawnOpts = () => CATS.filter(c => ['admit', 'result', 'answer', 'syllabus'].includes(c.id)).map(c => `<option value="${esc(c.id)}">${c.icon} ${esc(c.label)}</option>`).join('');
+  async function refreshStats() {
+    if (!JP.statsEnabled()) { STATS = null; STATS_ERR = false; return; }
+    try { STATS = await JP.readStats(!STATS); STATS_ERR = false; } catch (e) { STATS = null; STATS_ERR = true; }
+  }
+  function loadStatsFor(view) {
+    if (!JP.statsEnabled()) return;
+    refreshStats().then(() => {
+      const cur = parseHash().name;
+      if (view === 'dashboard' && cur === 'dashboard') updDashStats();
+      if (view === 'posts' && (cur === 'posts' || cur === 'old')) renderTable();
+    });
+  }
+  function updDashStats() { const e = $('#dash-stats'); if (e) { e.innerHTML = statsHtml(); icons(e); } }
+  function lineChart(vals, labels) {
+    const W = 640, H = 220, L = 38, R = 12, T = 14, B = 28, iw = W - L - R, ih = H - T - B, n = vals.length;
+    const max = Math.max(4, ...vals), x = i => L + i * iw / (n - 1), y = v => T + ih - v / max * ih;
+    const line = vals.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+    const area = `${line} L${x(n - 1).toFixed(1)} ${T + ih} L${x(0).toFixed(1)} ${T + ih} Z`;
+    const grid = [0, .5, 1].map(f => { const yy = T + ih - f * ih; return `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" class="gl"/><text x="${L - 6}" y="${yy + 4}" text-anchor="end">${Math.round(max * f)}</text>`; }).join('');
+    const xl = labels.map((t, i) => (i % 4 === 1 || i === n - 1) ? `<text x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${t}</text>` : '').join('');
+    const dots = vals.map((v, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5"><title>${labels[i]}: ${v.toLocaleString('en-IN')} views</title></circle>`).join('');
+    return `<svg class="lchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Site views, last 14 days">${grid}<path d="${area}" class="la"/><path d="${line}" class="ll"/>${dots}${xl}</svg>`;
+  }
+  function statsHtml() {
+    const head = `<h3>${ic('chart', 18)} Visitor statistics</h3>`;
+    if (!JP.statsEnabled()) return `<div class="dcard wide">${head}<p class="dsub" style="margin-bottom:12px">Views per post, live visitors and the trending graph need a free visitor counter. Setup takes about 5 minutes.</p><a class="btn sm" href="#/settings">Set up visitor counter →</a></div>`;
+    if (STATS_ERR) return `<div class="dcard wide">${head}<p class="dsub">Could not read the counter database. Check the database URL and rules in <a href="#/settings" style="color:var(--primary);font-weight:700">Settings</a>.</p></div>`;
+    if (!STATS) return `<div class="dcard wide">${head}<p class="dsub">Loading statistics…</p></div>`;
+    const all = loadAll(), site = STATS.site || {}, days = site.day || {}, d14 = dayList(14), d7 = dayList(7);
+    const vals = d14.map(k => days[k] || 0), todayN = vals[vals.length - 1], weekN = d7.reduce((a, k) => a + (days[k] || 0), 0);
+    const rows = all.map(j => ({ j, n: trendMode === 'all' ? viewsAll(j.id) : views7(j.id) })).filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 8);
+    const max = rows.length ? rows[0].n : 1, f = n => n.toLocaleString('en-IN');
+    return `<div class="dgrid4">
+      <div class="dcard"><div class="dlabel">${ic('pulse', 16)} Live now</div><div class="dbig" id="dash-live">${LIVE_N === null ? '–' : f(LIVE_N)}</div><div class="dsub">visitors on the website</div></div>
+      <div class="dcard"><div class="dlabel">${ic('chart', 16)} Views today</div><div class="dbig">${f(todayN)}</div><div class="dsub">all pages</div></div>
+      <div class="dcard"><div class="dlabel">${ic('clock', 16)} Last 7 days</div><div class="dbig">${f(weekN)}</div><div class="dsub">all pages</div></div>
+      <div class="dcard"><div class="dlabel">${ic('layers', 16)} All-time views</div><div class="dbig">${f(site.total || 0)}</div><div class="dsub">since the counter was set up</div></div>
+    </div>
+    <div class="dgrid4 chart-row">
+      <div class="dcard"><div class="dtitle"><h3>🔥 Trending posts</h3><div class="seg"><button type="button" data-trend="7" class="${trendMode === '7' ? 'on' : ''}">7 days</button><button type="button" data-trend="all" class="${trendMode === 'all' ? 'on' : ''}">All time</button></div></div>
+        ${rows.length ? rows.map(x => `<div class="tbar"><a href="#/edit/${x.j.id}" title="${esc(x.j.title)}">${esc(x.j.title)}</a><div class="bar"><i style="width:${Math.max(4, x.n / max * 100)}%"></i></div><b>${f(x.n)}</b></div>`).join('') : '<p class="dsub">No post views recorded yet. Views appear after visitors open a post page.</p>'}</div>
+      <div class="dcard"><div class="dtitle"><h3>📈 Site views – last 14 days</h3></div>${lineChart(vals, d14.map(dLabel))}</div>
+    </div>`;
+  }
+  $('#view-dashboard').addEventListener('click', e => { const b = e.target.closest('[data-trend]'); if (b) { trendMode = b.dataset.trend; updDashStats(); } });
 
   /* ---------- dashboard ---------- */
   function renderDashboard() {
@@ -208,6 +288,8 @@
         <div class="dcard"><div class="dlabel">${ic('clock', 16)} Closing in 7 days</div><div class="dbig">${soon.length}</div><div class="dsub">${soon.length ? 'Needs attention' : 'Nothing urgent'}</div></div>
         <div class="dcard dark bad"><div class="dlabel">${ic('archive', 16)} In Old Jobs</div><div class="dbig">${old.length}</div><div class="dsub">Auto-moved after last date</div></div>
       </div>
+
+      <div id="dash-stats">${statsHtml()}</div>
 
       <div class="dcard wide"><h3>${ic('chart', 18)} Content pipeline</h3>
         <div class="pipeline">
@@ -256,18 +338,19 @@
         <td><div class="t-title">${j.featured ? '⭐ ' : ''}${esc(j.title)}</div><small>${esc(j.org)} · updated ${new Date(j.updatedAt).toLocaleDateString('en-IN')}</small>${j.parentId && byIdMap[j.parentId] ? `<br><small>↳ update of: ${esc(byIdMap[j.parentId].title)}</small>` : ''}</td>
         <td>${esc(cat(j.category).label)}</td>
         <td>${t ? t.toLocaleString('en-IN') : '—'}<br><small>${(j.posts || []).length} post type(s)</small></td>
+        <td>${vcell(j)}</td>
         <td>${fmt(j.lastDate)}</td>
         <td>${s.html}</td>
         <td><div class="row-actions">
           <button class="btn sm" data-act="edit" data-id="${j.id}">Edit</button>
-          ${((j.category === 'job' || j.category === 'admission') && isExpired(j)) ? `<select class="spawn" data-id="${j.id}" title="Create a linked update from this vacancy"><option value="">＋ Add update…</option><option value="admit">🎫 Admit Card</option><option value="result">🏆 Result</option><option value="answer">🗝️ Answer Key</option><option value="syllabus">📘 Syllabus</option></select>` : ''}
+          ${((j.category === 'job' || j.category === 'admission') && isExpired(j)) ? `<select class="spawn" data-id="${j.id}" title="Create a linked update from this vacancy"><option value="">＋ Add update…</option>${spawnOpts()}</select>` : ''}
           <button class="btn ghost sm" data-act="dup" data-id="${j.id}">Duplicate</button>
           ${j.status === 'draft' ? `<button class="btn good sm" data-act="publish" data-id="${j.id}">Publish</button>` : ''}
           ${!j.archived && !isExpired(j) ? `<button class="btn ghost sm" data-act="archive" data-id="${j.id}">Move to Old</button>` : ''}
           ${j.archived ? `<button class="btn ghost sm" data-act="unarchive" data-id="${j.id}">Restore</button>` : ''}
           <button class="btn danger sm" data-act="del" data-id="${j.id}">Delete</button>
         </div></td></tr>`;
-    }).join('') : '<tr><td colspan="6" class="empty">No entries match.</td></tr>';
+    }).join('') : '<tr><td colspan="7" class="empty">No entries match.</td></tr>';
   }
   // 'input' only: a second 'change' on blur would redraw the table between mousedown and mouseup and swallow the click
   const onFilter = () => { filt = { q: $('#a-search').value, cat: $('#a-cat').value, st: $('#a-status').value }; renderTable(); };
@@ -305,15 +388,46 @@
   const CCOL = { job: '#4f46e5', admit: '#0891b2', result: '#16a34a', answer: '#d97706', syllabus: '#7c3aed', admission: '#e11d48' };
   function renderCategories() {
     const all = loadAll();
-    $('#view-categories').innerHTML = `<div class="cat-grid">${CATS.map(c => {
-      const l = all.filter(j => j.category === c.id), live = l.filter(j => j.status !== 'draft' && !isExpired(j)).length;
-      return `<div class="cat-card" style="--c:${CCOL[c.id] || '#0f766e'}"><div class="cic">${c.icon}</div><h3>${esc(c.label)}</h3>
+    $('#view-categories').innerHTML = `
+      <div class="panel cat-add"><h2>Add a category</h2>
+        <p class="hint" style="margin-bottom:12px">It appears in the Job Posts menu, the post form, and the public website menu after you publish.</p>
+        <div class="cat-add-row">
+          <input id="nc-icon" value="📄" maxlength="4" title="Emoji icon" aria-label="Emoji icon">
+          <input id="nc-name" placeholder="Category name, e.g. Scholarship" maxlength="30" aria-label="Category name">
+          <input id="nc-color" type="color" value="#0f766e" title="Colour" aria-label="Colour">
+          <button type="button" class="btn sm" id="nc-add">＋ Add category</button>
+        </div></div>
+      <div class="cat-grid">${CATS.map(c => {
+        const l = all.filter(j => j.category === c.id), live = l.filter(j => j.status !== 'draft' && !isExpired(j)).length;
+        return `<div class="cat-card" style="--c:${esc(c.color || CCOL[c.id] || '#0f766e')}"><div class="cic">${c.icon}</div><h3>${esc(c.label)}</h3>
         <div class="nums"><span><b>${l.length}</b>Total</span><span><b>${live}</b>Live</span><span><b>${l.length - live}</b>Old / draft</span></div>
-        <div class="acts"><a class="btn ghost sm" href="#/posts?cat=${c.id}">View posts</a><a class="btn sm" href="#/new" data-newtype="${c.id}">＋ Add ${esc(c.label)}</a></div></div>`;
-    }).join('')}</div>`;
+        <div class="acts"><a class="btn ghost sm" href="#/posts?cat=${encodeURIComponent(c.id)}">View posts</a><a class="btn sm" href="#/new" data-newtype="${esc(c.id)}">＋ Add ${esc(c.label)}</a>
+        <button type="button" class="btn danger sm" data-delcat="${esc(c.id)}" ${c.id === 'job' ? 'disabled title="Required – the home page needs this category"' : ''}>Delete</button></div></div>`;
+      }).join('')}</div>`;
   }
   $('#view-categories').addEventListener('click', e => {
-    const a = e.target.closest('[data-newtype]'); if (a) pendingSeed = { type: a.dataset.newtype, seed: null };
+    const a = e.target.closest('[data-newtype]'); if (a) { pendingSeed = { type: a.dataset.newtype, seed: null }; return; }
+
+    if (e.target.closest('#nc-add')) {
+      const name = $('#nc-name').value.trim(), icon = Array.from($('#nc-icon').value.trim() || '📄').slice(0, 2).join('');
+      if (!name) { alert('Enter a category name.'); return; }
+      if (CATS.some(c => c.label.toLowerCase() === name.toLowerCase())) { alert('A category with this name already exists.'); return; }
+      let id = slugify(name) || 'category', n = 2; const base = id;
+      while (CATS.some(c => c.id === id)) id = base + '-' + n++;
+      JP.saveCats([...CATS, { id, label: name, icon, color: $('#nc-color').value || '#0f766e' }]);
+      renderCatUI(); badges(); renderCategories(); icons(); toast(`Category “${name}” added`);
+      return;
+    }
+
+    const d = e.target.closest('[data-delcat]');
+    if (d && !d.disabled) {
+      const c = CATS.find(x => x.id === d.dataset.delcat); if (!c) return;
+      const used = loadAll().filter(j => j.category === c.id).length;
+      if (used) { alert(`“${c.label}” still has ${used} post(s).\n\nMove them to another category or delete them first, then delete the category.`); return; }
+      if (!confirm(`Delete the category “${c.label}”?`)) return;
+      JP.saveCats(CATS.filter(x => x.id !== c.id));
+      renderCatUI(); badges(); renderCategories(); icons(); toast('Category deleted');
+    }
   });
   function renderTags() {
     const all = loadAll(), map = {};
@@ -340,7 +454,7 @@
       ${all.map(({ j, sc, checks }) => `<tr><td><div class="t-title">${esc(j.title)}</div><small>${esc(cat(j.category).label)}</small></td>
         <td><span class="score-pill ${scCls(sc)}">${sc}</span></td>
         <td><div class="miss-chips">${checks.filter(c => c.s !== 'pass').slice(0, 4).map(c => `<span>${esc(c.t.replace(/\s*\(.*/, ''))}</span>`).join('') || '<span>All good</span>'}</div></td>
-        <td><a class="btn sm" href="#/edit/${j.id}">Fix</a></td></tr>`).join('') || '<tr><td colspan="4" class="empty">No posts.</td></tr>'}
+        <td><a class="btn sm" href="#/edit/${j.id}?from=seo">Fix</a></td></tr>`).join('') || '<tr><td colspan="4" class="empty">No posts.</td></tr>'}
       </tbody></table></div>`;
   }
 
@@ -355,8 +469,8 @@
   const val = n => { const e = el(n); if (!e) return ''; const s = e.closest('[data-sec]'); return s && s.hidden ? '' : e.value.trim(); };
 
   function applyType(t) {
-    if (!TYPES[t]) t = 'job';
-    const T = TYPES[t];
+    if (!CATS.some(c => c.id === t)) t = 'job';
+    const T = TYPES[t] || TYPES.job; // custom categories use the standard job layout
     el('category').value = t;
     $$('#type-pick button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     $$('#job-form [data-sec]').forEach(x => { x.hidden = !T.show.includes(x.dataset.sec); });
@@ -437,21 +551,23 @@
   function autoSeo() {
     const title = el('title').value.trim(), org = el('org').value.trim();
     if (!title) { toast('Enter a title first'); return; }
-    const kw = el('focusKw').value.trim() || title.split(/\s[–-]\s/)[0].trim();
+    // empty the old values first, then rebuild every SEO field from the current title, dates and vacancies
+    ['focusKw', 'seoTitle', 'slug', 'metaDesc'].forEach(k => { el(k).value = ''; });
+    const kw = title.split(/\s[–-]\s/)[0].trim();
     el('focusKw').value = kw;
     let st = title.includes('Career Group') ? title : `${title} | Career Group`;
     if (st.length > 60) st = title.length <= 60 ? title : title.slice(0, 57).replace(/\s+\S*$/, '') + '...';
     el('seoTitle').value = st;
     el('slug').value = slugify(kw); slugTouched = true;
-    const t = TYPES[el('category').value] || TYPES.job, tot = $$('#posts-wrap [data-k=vacancies]').reduce((s, i) => s + (Number(i.value) || 0), 0), last = el('lastDate').value;
-    let m = `${kw}: ${org ? org + ' ' : ''}${t.label ? '' : ''}`.trim() + '. ';
+    const tot = $$('#posts-wrap [data-k=vacancies]').reduce((sum, i) => sum + (Number(i.value) || 0), 0), last = el('lastDate').value;
+    let m = `${kw}${org ? ': ' + org : ''}. `;
     if (tot) m += `${tot.toLocaleString('en-IN')} vacancies. `;
     if (last && !el('lastDate').closest('[data-sec]')?.hidden) m += `Last date ${fmt(last)}. `;
     m += 'Check eligibility, age limit, fee, selection process and apply link on Career Group.';
     m = m.replace(/\s+/g, ' ');
     if (m.length > 160) m = m.slice(0, 157).replace(/\s+\S*$/, '') + '...';
     el('metaDesc').value = m;
-    analyze(); toast('SEO fields generated');
+    analyze(); toast('SEO fields regenerated');
   }
   $('#seo-auto').onclick = autoSeo;
   form.addEventListener('input', e => {
@@ -492,7 +608,7 @@
   }
   $('#add-post').onclick = () => { $('#posts-wrap').appendChild(postRow()); sumHint(); };
   $('#add-date').onclick = () => $('#dates-wrap').appendChild(dateRow());
-  $('#btn-cancel').onclick = () => { location.hash = '#/posts'; };
+  $('#btn-cancel').onclick = () => { location.hash = returnHash || '#/posts'; };
 
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -545,21 +661,23 @@
     }
     saveAll(all);
     toast(asCopy ? `Saved as a new ${cat(t).label} entry – original kept` : editingId ? 'Updated' : 'Added');
-    location.hash = isExpired(data) && data.status !== 'draft' ? '#/old' : '#/posts';
+    location.hash = returnHash || (isExpired(data) && data.status !== 'draft' ? '#/old' : '#/posts');
   });
 
   /* ---------- settings ---------- */
-  async function loadSettings() { $('#s-user').value = (await getAuth()).user; $('#s-pass').value = ''; }
+  async function loadSettings() { $('#s-user').value = (await getAuth()).user; $('#s-pass').value = ''; $('#s-statsdb').value = JP.getCfg().statsDb || ''; $('#s-statsmsg').textContent = ''; }
   $('#s-save-auth').onclick = async () => {
     const u = $('#s-user').value.trim(), p = $('#s-pass').value;
     if (!u || p.length < 8) { alert('Enter a username and a password of at least 8 characters.'); return; }
     localStorage.setItem(AUTH_KEY, JSON.stringify({ user: u, pass: await hash(p) })); $('#adm-uname').textContent = u; $('#adm-avatar').textContent = u[0].toUpperCase(); toast('Login updated'); $('#s-pass').value = '';
   };
-  $('#s-export').onclick = () => {
+  const download = (name, data) => {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(loadAll(), null, 2)], { type: 'application/json' }));
-    a.download = `careergroup-backup-${today()}.json`; a.click(); URL.revokeObjectURL(a.href);
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = name; a.click(); URL.revokeObjectURL(a.href);
   };
+  $('#s-export').onclick = () => download('jobs.json', loadAll());
+  $('#s-export-site').onclick = () => download('site.json', JP.siteJson());
   $('#s-import').onchange = e => {
     const file = e.target.files[0]; if (!file) return;
     const r = new FileReader();
@@ -582,7 +700,7 @@
   };
   $('#s-reset').onclick = () => { if (confirm('Replace ALL data with the default Career Group 2.0 listings? Your own entries will be lost – export a backup first.')) { saveAll(JP.seed()); badges(); toast('Default listings restored'); } };
 
-  /* ---------- publish jobs.json to GitHub ---------- */
+  /* ---------- publish jobs.json + site.json to GitHub ---------- */
   function ghConfig() {
     let c = null;
     try { c = JSON.parse(localStorage.getItem('gh_cfg')); } catch (e) {}
@@ -597,27 +715,65 @@
     }
     return c;
   }
-  async function publishToGitHub() {
-    const c = ghConfig(); if (!c) throw new Error('GitHub details not provided');
-    const url = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/jobs.json`;
+  async function ghPut(c, path, text) {
+    const url = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${path}`;
     const h = { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' };
     let sha;
     const g = await fetch(url + '?ref=' + encodeURIComponent(c.branch), { headers: h });
     if (g.ok) sha = (await g.json()).sha;
     else if (g.status !== 404) throw new Error((await g.json()).message || g.status);
-    const json = JSON.stringify(loadAll(), null, 2);
-    const content = btoa(unescape(encodeURIComponent(json)));
     const r = await fetch(url, {
       method: 'PUT', headers: h,
-      body: JSON.stringify({ message: 'Update vacancies ' + new Date().toISOString(), content, sha, branch: c.branch })
+      body: JSON.stringify({ message: 'Update ' + path + ' ' + new Date().toISOString(), content: btoa(unescape(encodeURIComponent(text))), sha, branch: c.branch })
     });
     if (!r.ok) throw new Error((await r.json()).message || r.status);
   }
-  $('#s-publish').onclick = async () => {
+  async function publishToGitHub() {
+    const c = ghConfig(); if (!c) throw new Error('GitHub details not provided');
+    await ghPut(c, 'jobs.json', JSON.stringify(loadAll(), null, 2));
+    await ghPut(c, 'site.json', JSON.stringify(JP.siteJson(), null, 2));
+    JP.markPublished(); updPub();
+  }
+  const pubBtn = $('#btn-publish');
+  function updPub() {
+    const d = JP.isDirty();
+    pubBtn.classList.toggle('dirty', d);
+    pubBtn.querySelector('.pub-dot').hidden = !d;
+    pubBtn.title = d ? 'You have unpublished changes – click to publish to GitHub' : 'Everything is published';
+  }
+  window.addEventListener('jp-changed', updPub);
+  pubBtn.onclick = async () => {
+    pubBtn.disabled = true;
     try { toast('Publishing…'); await publishToGitHub(); toast('Published! Live in about a minute'); }
     catch (e) { alert('Publish failed: ' + e.message); }
+    pubBtn.disabled = false; updPub();
   };
   $('#s-ghreset').onclick = () => { localStorage.removeItem('gh_cfg'); toast('GitHub token removed'); };
+
+  /* ---------- visitor counter settings + live pill ---------- */
+  $('#s-statssave').onclick = async () => {
+    const raw = $('#s-statsdb').value.trim(), msg = $('#s-statsmsg');
+    if (!raw) { JP.saveCfg({ statsDb: '' }); STATS = null; STATS_ERR = false; msg.textContent = 'Counter turned off.'; updLive(); return; }
+    const u = JP.normDb(raw);
+    if (!u) { msg.textContent = '❌ Enter the full database URL starting with https://'; return; }
+    msg.textContent = 'Testing…';
+    try {
+      const r = await fetch(u + '/stats/live.json');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      JP.saveCfg({ statsDb: u }); STATS = null; STATS_ERR = false;
+      msg.textContent = '✅ Connected. Click 🚀 Publish at the top so visitors start being counted.'; updLive();
+    } catch (e) { msg.textContent = '❌ Could not connect (' + e.message + '). Check the URL, and that the rules were published.'; }
+  };
+  async function updLive() {
+    if (!loggedIn()) return;
+    const p = $('#live-pill');
+    if (!JP.statsEnabled()) { LIVE_N = null; p.className = 'live-pill off'; p.innerHTML = '<i></i><a href="#/settings">Set up live visitor count</a>'; return; }
+    const n = await JP.liveCount();
+    LIVE_N = n; p.className = n === null ? 'live-pill off' : 'live-pill';
+    p.innerHTML = n === null ? '<i></i>Live count unavailable' : `<i></i>${n.toLocaleString('en-IN')} live now`;
+    const d = $('#dash-live'); if (d) d.textContent = n === null ? '–' : n.toLocaleString('en-IN');
+  }
+  setInterval(updLive, 30000);
 
   /* ---------- boot ---------- */
   JP.ready.then(() => { if (loggedIn()) showApp(); });

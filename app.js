@@ -246,7 +246,7 @@ const JP = (() => {
 
   /* Public visitors read jobs.json (same data for everyone).
      The admin page keeps a working copy in localStorage and publishes it to jobs.json. */
-  const IS_ADMIN = /admin/i.test(location.pathname);
+  const IS_ADMIN = /(^|\/)admin(\.html)?\/?$/i.test(location.pathname);
   let CACHE = null;
 
   function loadAll() {
@@ -260,7 +260,7 @@ const JP = (() => {
     try { keep = JSON.parse(localStorage.getItem(OLD_KEY) || '[]').filter(j => j && !DEMO_TITLES.has(j.title)); } catch (e) {}
     const s = seed().concat(keep); saveAll(s); return s;
   }
-  function saveAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) { alert('Storage is full or blocked in this browser.'); } }
+  function saveAll(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); changed(); } catch (e) { alert('Storage is full or blocked in this browser.'); } }
 
   /* ---------- derived state ---------- */
   const total = j => (j.posts || []).reduce((s, p) => s + (Number(p.vacancies) || 0), 0);
@@ -412,6 +412,7 @@ const JP = (() => {
     const j = byId(qs.get('id')) || (qs.get('s') ? loadAll().find(x => x.slug === qs.get('s')) : null);
     const root = document.getElementById('post');
     if (!j || j.status === 'draft') { root.innerHTML = '<div class="panel empty">This post was not found. <a href="index.html" style="color:var(--primary);font-weight:700">Go home</a></div>'; return; }
+    track(j.id);
     document.title = (j.seoTitle || (j.title + ' – ' + SITE.name + ' ' + SITE.ver));
     if (j.metaDesc || j.description) {
       let m = document.querySelector('meta[name=description]');
@@ -524,16 +525,110 @@ const JP = (() => {
       </div>`;
   }
 
-  /* ---------- boot ---------- */
-  const fetchJobs = () => fetch('jobs.json?v=' + Date.now(), { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : null)
-    .then(d => Array.isArray(d) ? d : null)
-    .catch(() => null);
+  /* ---------- site settings: categories + counter URL (published as site.json) ---------- */
+  const CAT_KEY = 'jp_cats_v1', CFG_KEY = 'jp_site_cfg_v1', PUB_KEY = 'jp_pub_snap';
+  const DEFAULT_CATS = CATS.map(c => ({ ...c }));
+  function changed() { try { window.dispatchEvent(new Event('jp-changed')); } catch (e) {} }
+  function setCats(arr) { // replaces CATS in place so every module keeps the same array reference
+    const list = (Array.isArray(arr) ? arr : []).filter(c => c && c.id && c.label)
+      .map(c => ({ id: String(c.id), label: String(c.label), icon: c.icon || '📄', color: c.color || '#0f766e' }));
+    if (!list.some(c => c.id === 'job')) list.unshift({ ...DEFAULT_CATS[0] }); // "Latest Jobs" is required by the home page
+    CATS.length = 0; list.forEach(c => CATS.push(c));
+  }
+  function saveCats(arr) { setCats(arr); try { localStorage.setItem(CAT_KEY, JSON.stringify(CATS)); } catch (e) {} changed(); }
+  const normDb = u => { u = String(u || '').trim().replace(/\/+$/, ''); return /^https:\/\/[^\s/]+(\/[^\s]*)?$/.test(u) ? u : ''; };
+  let STATS_DB = '';
+  const getCfg = () => { try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {}; } catch (e) { return {}; } };
+  function saveCfg(c) { try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {} STATS_DB = normDb(c.statsDb); changed(); }
+  const siteJson = () => ({ categories: CATS.map(c => ({ id: c.id, label: c.label, icon: c.icon, color: c.color })), statsDb: STATS_DB });
 
-  // public: load jobs.json | admin: if this browser has no data yet, start from the live jobs.json
-  const ready = IS_ADMIN
-    ? (localStorage.getItem(KEY) ? Promise.resolve() : fetchJobs().then(d => { if (d) saveAll(d); }))
-    : fetchJobs().then(d => { CACHE = d; });
+  // "unpublished changes" indicator: compare a hash of the working copy with the hash at the last publish
+  const djb = str => { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return String(h); };
+  const snapshot = () => djb(JSON.stringify(loadAll()) + '|' + JSON.stringify(siteJson()));
+  const markPublished = () => { try { localStorage.setItem(PUB_KEY, snapshot()); } catch (e) {} };
+  const isDirty = () => localStorage.getItem(PUB_KEY) !== snapshot();
+
+  /* ---------- visitor statistics (optional, Firebase Realtime Database over plain REST) ---------- */
+  const INC = n => ({ '.sv': { increment: n || 1 } });
+  const fbKey = k => String(k).replace(/[.#$\/\[\]]/g, '_');
+  const dayKey = (back = 0) => new Date(Date.now() + 19800000 - back * 86400000).toISOString().slice(0, 10).replace(/-/g, ''); // IST day
+  const fb = (path, method, body) => fetch(`${STATS_DB}/${path}.json`, { method: method || 'GET', body: body ? JSON.stringify(body) : undefined, keepalive: !!body })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
+  // one atomic multi-path write; falls back to single writes if the multi-path form is rejected
+  const writeMany = (base, up) => fb(base, 'PATCH', up).catch(() => Promise.all(Object.keys(up).map(p => fb(base + '/' + p, 'PUT', up[p]).catch(() => {}))));
+
+  function track(jobId) {
+    if (IS_ADMIN || !STATS_DB) return;
+    const d = dayKey(), up = { 'site/total': INC(), ['site/day/' + d]: INC() };
+    if (jobId) {
+      let seen = null; const sk = 'jp_v_' + jobId;
+      try { seen = sessionStorage.getItem(sk); sessionStorage.setItem(sk, '1'); } catch (e) {}
+      if (!seen) { const k = fbKey(jobId); up['jobs/' + k + '/total'] = INC(); up['jobs/' + k + '/day/' + d] = INC(); } // one view per visitor session
+    }
+    writeMany('stats', up).catch(() => {});
+  }
+
+  // live visitors: every open tab pings once per minute-bucket; live = busiest of the last two buckets
+  const bucket = (back = 0) => 'b' + (Math.floor(Date.now() / 60000) - back);
+  let lastBucket = '';
+  function ping() {
+    if (IS_ADMIN || !STATS_DB || document.visibilityState === 'hidden') return Promise.resolve();
+    const b = bucket(); if (b === lastBucket) return Promise.resolve(); lastBucket = b;
+    const up = { [b]: INC() }; for (let i = 3; i <= 5; i++) up[bucket(i)] = null; // also clears old buckets
+    return fb('stats/live', 'PATCH', up).catch(() => {});
+  }
+  async function liveCount() {
+    if (!STATS_DB) return null;
+    try { const d = (await fb('stats/live')) || {}; return Math.max(d[bucket()] || 0, d[bucket(1)] || 0); } catch (e) { return null; }
+  }
+  let STATS_CACHE = null, STATS_AT = 0;
+  async function readStats(force) {
+    if (!STATS_DB) return null;
+    if (!force && STATS_CACHE && Date.now() - STATS_AT < 30000) return STATS_CACHE;
+    STATS_CACHE = (await fb('stats')) || {}; STATS_AT = Date.now(); return STATS_CACHE;
+  }
+  function startLive() {
+    if (IS_ADMIN || !STATS_DB) return;
+    const pill = document.createElement('div'); pill.className = 'live-pill'; pill.hidden = true; document.body.appendChild(pill);
+    const tick = async () => {
+      await ping(); const n = await liveCount();
+      if (n !== null) { pill.hidden = false; pill.innerHTML = `<i></i>${Math.max(n, 1)} online now`; }
+    };
+    tick(); setInterval(tick, 50000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
+  }
+
+  /* ---------- boot ---------- */
+  const noCache = f => fetch(f + '?v=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+  const fetchJobs = () => noCache('jobs.json').then(d => Array.isArray(d) ? d : null);
+  const fetchSite = () => noCache('site.json').then(d => d && typeof d === 'object' && !Array.isArray(d) ? d : null);
+
+  let ready;
+  if (IS_ADMIN) {
+    // admin keeps a working copy in localStorage; on a new browser/PC it starts from the live files
+    const freshJobs = !localStorage.getItem(KEY);
+    ready = (async () => {
+      let got = false;
+      if (freshJobs) { const d = await fetchJobs(); if (d) { saveAll(d); got = true; } }
+      const hasCats = localStorage.getItem(CAT_KEY), hasCfg = localStorage.getItem(CFG_KEY);
+      if (hasCats) { try { setCats(JSON.parse(hasCats)); } catch (e) {} }
+      if (!hasCats || !hasCfg) {
+        const site = await fetchSite();
+        if (site) {
+          if (!hasCats && site.categories) { setCats(site.categories); try { localStorage.setItem(CAT_KEY, JSON.stringify(CATS)); } catch (e) {} }
+          if (!hasCfg) { try { localStorage.setItem(CFG_KEY, JSON.stringify({ statsDb: site.statsDb || '' })); } catch (e) {} }
+        }
+      }
+      STATS_DB = normDb(getCfg().statsDb);
+      if (got && !localStorage.getItem(PUB_KEY)) markPublished(); // everything came from the live site, so nothing is unpublished
+    })();
+  } else {
+    // visitors: always the published files, never their own localStorage
+    ready = Promise.all([
+      fetchJobs().then(d => { CACHE = d; }),
+      fetchSite().then(site => { if (site) { if (site.categories) setCats(site.categories); STATS_DB = normDb(site.statsDb); } })
+    ]);
+  }
 
   document.addEventListener('DOMContentLoaded', async () => {
     await ready;
@@ -542,7 +637,9 @@ const JP = (() => {
     else if (p === 'list') initList(false);
     else if (p === 'old') initList(true);
     else if (p === 'post') initPost();
+    if (p !== 'post') track();
+    startLive();
   });
 
-  return { ready, KEY, CATS, QUALS, TYPES, FEE_KEYS, VAC_KEYS, feeSummary, fmtFee, ageText, loadAll, saveAll, seed, uid, esc, fmt, today, addDays, total, quals, isExpired, daysLeft, statusBadge, cat, safeUrl };
+  return { ready, IS_ADMIN, DEFAULT_CATS, saveCats, getCfg, saveCfg, normDb, siteJson, markPublished, isDirty, readStats, liveCount, fbKey, dayKey, statsEnabled: () => !!STATS_DB, KEY, CATS, QUALS, TYPES, FEE_KEYS, VAC_KEYS, feeSummary, fmtFee, ageText, loadAll, saveAll, seed, uid, esc, fmt, today, addDays, total, quals, isExpired, daysLeft, statusBadge, cat, safeUrl };
 })();

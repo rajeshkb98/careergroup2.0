@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Admin – Career Group 2.0</title>
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="stylesheet" href="admin.css">
+<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="admin.css?v=4">
 </head>
 <body>
 
@@ -39,14 +39,10 @@
 
       <div class="grp open" id="grp-posts">
         <button type="button" class="grp-btn" id="grp-toggle"><i data-ic="file"></i><span>Job Posts</span><i data-ic="chev" data-s="16" class="chev"></i></button>
-        <div class="sub">
-          <a href="#/posts" data-route="posts"><span>All Posts</span><em class="nbadge" data-badge="all"></em></a>
-          <a href="#/new" data-route="new"><span>Add New</span></a>
-          <a href="#/categories" data-route="categories"><span>Categories</span></a>
-          <a href="#/tags" data-route="tags"><span>Tags</span></a>
-        </div>
+        <div class="sub" id="subnav"></div>
       </div>
 
+      <a href="#/tags" data-route="tags"><i data-ic="layers"></i><span>Tags</span></a>
       <a href="#/old" data-route="old"><i data-ic="archive"></i><span>Old Jobs</span><em class="nbadge" data-badge="old"></em></a>
       <a href="#/seo" data-route="seo"><i data-ic="search"></i><span>SEO Report</span></a>
       <a href="#/settings" data-route="settings"><i data-ic="sliders"></i><span>Settings</span></a>
@@ -54,12 +50,14 @@
     </nav>
   </aside>
   <div class="adm-overlay" id="adm-overlay"></div>
+  <div class="live-pill off" id="live-pill"><i></i><span>Live count…</span></div>
 
   <div class="adm-main">
     <header class="adm-top">
       <button type="button" class="icon-btn adm-burger" id="adm-burger" aria-label="Open menu"><i data-ic="menu" data-s="22"></i></button>
       <div class="adm-title"><small>CONTROL CENTER</small><h1 id="adm-h1">Dashboard</h1></div>
       <div class="adm-right">
+        <button type="button" class="btn good sm" id="btn-publish" title="Publish to GitHub">🚀 <span>Publish</span><i class="pub-dot" hidden></i></button>
         <button type="button" class="btn sm" id="btn-new">＋ <span>Add New</span></button>
         <span class="adm-uname" id="adm-uname">admin</span>
         <span class="adm-avatar" id="adm-avatar">A</span>
@@ -85,7 +83,7 @@
         <div class="flt-chips" id="flt-chips"></div>
         <div class="table-wrap panel" style="padding:0">
           <table class="t a-table">
-            <thead><tr><th>Title</th><th>Category</th><th>Posts</th><th>Last Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Title</th><th>Category</th><th>Posts</th><th>Views</th><th>Last Date</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody id="a-body"></tbody>
           </table>
         </div>
@@ -108,11 +106,25 @@
           </div>
           <div class="panel">
             <h2>Backup &amp; restore</h2>
-            <p class="hint" style="margin-bottom:12px">Visitors see <b>jobs.json</b> from your GitHub repo. Click <b>Publish to GitHub</b> after every change, or use Export JSON and upload the file manually (rename it to jobs.json).</p>
-            <button class="btn sm" id="s-publish">🚀 Publish to GitHub</button>
+            <p class="hint" style="margin-bottom:12px">Visitors see <b>jobs.json</b> and <b>site.json</b> from your GitHub repo. Use the <b>🚀 Publish</b> button at the top after every change. No token? Export both files and upload them to GitHub yourself.</p>
+            <button class="btn ghost sm" id="s-export">⬇ Export jobs.json</button>
+            <button class="btn ghost sm" id="s-export-site">⬇ Export site.json</button>
+            <label class="btn ghost sm" style="cursor:pointer">⬆ Import jobs.json<input type="file" id="s-import" accept="application/json" hidden></label>
             <button class="btn ghost sm" id="s-ghreset">Reset GitHub token</button>
-            <button class="btn ghost sm" id="s-export">⬇ Export JSON</button>
-            <label class="btn ghost sm" style="cursor:pointer">⬆ Import JSON<input type="file" id="s-import" accept="application/json" hidden></label>
+          </div>
+          <div class="panel">
+            <h2>Visitor counter <span class="hint">(views per post, live visitors, trending graph)</span></h2>
+            <ol class="hint" style="margin:0 0 12px 18px;line-height:1.7">
+              <li>Open <b>console.firebase.google.com</b> → Add project (turn Google Analytics off).</li>
+              <li>Build → <b>Realtime Database</b> → Create database (locked mode is fine).</li>
+              <li>Open the <b>Rules</b> tab, paste the rules below, click <b>Publish</b>.</li>
+              <li>Copy the database URL from the Data tab and paste it here.</li>
+              <li>Click <b>Save &amp; test</b>, then 🚀 Publish so visitors start being counted.</li>
+            </ol>
+            <pre class="rules-box">{ "rules": { "stats": { ".read": true, ".write": true } } }</pre>
+            <div class="field" style="margin-top:10px"><label>Database URL</label><input id="s-statsdb" placeholder="https://your-project-default-rtdb.firebaseio.com"></div>
+            <button class="btn sm" id="s-statssave">Save &amp; test</button>
+            <p class="hint" id="s-statsmsg" style="margin-top:8px"></p>
           </div>
           <div class="panel">
             <h2>Clean up</h2>
@@ -260,7 +272,7 @@
 </div>
 
 <div class="toast" id="toast"></div>
-<script src="app.js?v=3"></script>
-<script src="admin.js?v=3"></script>
+<script src="app.js?v=4"></script>
+<script src="admin.js?v=4"></script>
 </body>
 </html>
