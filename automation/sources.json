@@ -709,6 +709,28 @@
         "विज्ञापन",
         "आवेदन"
       ]
+    },
+    {
+      "name": "UP Police",
+      "url": "https://www.upprpb.in/#/auth/landing",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
     }
   ]
 }
