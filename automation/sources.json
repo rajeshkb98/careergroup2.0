@@ -731,6 +731,94 @@
         "विज्ञापन",
         "आवेदन"
       ]
+    },
+    {
+      "name": "CTET",
+      "url": "https://ctet.nic.in/",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
+    },
+    {
+      "name": "Indian Coast Guard",
+      "url": "https://joinindiancoastguard.cdac.in/",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
+    },
+    {
+      "name": "UPESSC",
+      "url": "https://www.upessc.up.gov.in/Home/Advertisment",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
+    },
+    {
+      "name": "UP OTR",
+      "url": "https://apply.upessc.org/",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
     }
   ]
 }
