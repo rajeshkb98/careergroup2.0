@@ -37,5 +37,5 @@
       "color": "var(--c-admission)"
     }
   ],
-  "statsDb": ""
+  "statsDb": "https://careergroup2-eefcf-default-rtdb.firebaseio.com"
 }
