@@ -63,13 +63,6 @@
     try { localStorage.setItem(AUTH_KEY, JSON.stringify(a)); } catch (e) {}
     return a;
   }
-  const resetBtn = $('#reset-login');
-  if (resetBtn) resetBtn.onclick = e => {
-    e.preventDefault();
-    if (!confirm('Reset admin login to the default (admin / admin@123)? Your vacancies are not affected.')) return;
-    try { localStorage.removeItem(AUTH_KEY); } catch (err) {}
-    alert('Login reset. Sign in with admin / admin@123');
-  };
   const loggedIn = () => sessionStorage.getItem(SESSION_KEY) === '1';
 
   $('#login-form').addEventListener('submit', async e => {
@@ -118,7 +111,7 @@
   const scCls = n => n >= 75 ? 's-good' : n >= 45 ? 's-mid' : 's-low';
 
   /* ---------- app shell / routing ---------- */
-  const ROUTES = { dashboard: 'Dashboard', posts: 'All Posts', old: 'Old Jobs', new: 'Add New Job', edit: 'Edit Post', categories: 'Categories', tags: 'Tags', seo: 'SEO Report', settings: 'Settings' };
+  const ROUTES = { dashboard: 'Dashboard', posts: 'All Posts', old: 'Old Jobs', new: 'Add New Job', edit: 'Edit Post', categories: 'Categories', tags: 'Tags', seo: 'SEO Report', sources: 'Notice Sources', settings: 'Settings' };
   const VIEW_OF = { old: 'posts', new: 'edit', edit: 'edit' };
   let pendingSeed = null;
   let returnHash = ''; // where to go after saving (set when a post is opened from the SEO report)
@@ -177,6 +170,7 @@
     if (r.name === 'tags') renderTags();
     if (r.name === 'seo') renderSeo();
     if (r.name === 'settings') loadSettings();
+    if (r.name === 'sources') loadSources();
     if (r.name === 'new') { const s = pendingSeed; pendingSeed = null; openForm(null, s && s.type, s && s.seed); }
     if (r.name === 'edit') {
       const j = loadAll().find(x => x.id === r.id);
@@ -749,6 +743,68 @@
     pubBtn.disabled = false; updPub();
   };
   $('#s-ghreset').onclick = () => { localStorage.removeItem('gh_cfg'); toast('GitHub token removed'); };
+
+  /* ---------- official notice source manager ---------- */
+  let SOURCE_CONFIG = null;
+  const SOURCE_PATH = 'automation/sources.json';
+  const DEFAULT_SOURCE_KEYWORDS = 'recruitment, notification, advertisement, vacancy, apply online, result, admit card, answer key, notice, pdf, भर्ती, विज्ञापन, आवेदन';
+  function sourceMessage(message, bad = false) {
+    const el = $('#src-message'); if (!el) return;
+    el.textContent = message; el.style.color = bad ? '#b91c1c' : '';
+  }
+  function renderSources() {
+    const body = $('#src-body'); if (!body) return;
+    const sources = SOURCE_CONFIG?.sources || [];
+    if (!sources.length) { body.innerHTML = '<tr><td colspan="5">No sources configured.</td></tr>'; return; }
+    body.innerHTML = sources.map((x, i) => `<tr>
+      <td><input type="checkbox" data-src-enabled="${i}" ${x.enabled !== false ? 'checked' : ''} aria-label="Enable ${esc(x.name || 'source')}"></td>
+      <td><b>${esc(x.name || '')}</b></td><td><a href="${esc(x.url || '')}" target="_blank" rel="noopener">${esc(x.url || '')}</a></td>
+      <td>${esc(x.scope === 'mp' ? 'Madhya Pradesh' : x.scope === 'india' ? 'All India' : 'Other State')}</td>
+      <td><button type="button" class="btn danger sm" data-src-remove="${i}">Remove</button></td></tr>`).join('');
+    body.querySelectorAll('[data-src-enabled]').forEach(el => el.addEventListener('change', () => { SOURCE_CONFIG.sources[Number(el.dataset.srcEnabled)].enabled = el.checked; }));
+    body.querySelectorAll('[data-src-remove]').forEach(el => el.addEventListener('click', () => {
+      const i = Number(el.dataset.srcRemove), name = SOURCE_CONFIG.sources[i]?.name || 'this source';
+      if (confirm(`Remove ${name} from the source list? Save changes to update GitHub.`)) { SOURCE_CONFIG.sources.splice(i, 1); renderSources(); }
+    }));
+  }
+  async function loadSources() {
+    sourceMessage('Connecting to GitHub and loading automation/sources.json…');
+    try {
+      const c = ghConfig(); if (!c) throw new Error('GitHub repository details/token are required.');
+      const url = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/${SOURCE_PATH}?ref=${encodeURIComponent(c.branch)}`;
+      const r = await fetch(url, { headers: { Authorization: 'Bearer ' + c.token, Accept: 'application/vnd.github+json' } });
+      if (!r.ok) throw new Error((await r.json()).message || `GitHub HTTP ${r.status}`);
+      const file = await r.json();
+      const raw = decodeURIComponent(escape(atob(String(file.content || '').replace(/\n/g, ''))));
+      SOURCE_CONFIG = JSON.parse(raw);
+      if (!Array.isArray(SOURCE_CONFIG.sources)) throw new Error('sources.json does not contain a sources array.');
+      renderSources(); sourceMessage(`Loaded ${SOURCE_CONFIG.sources.length} sources. Add, enable/disable or remove entries, then save.`);
+    } catch (e) { sourceMessage('Could not load sources: ' + e.message, true); }
+  }
+  $('#src-refresh').onclick = loadSources;
+  $('#src-add').onclick = () => {
+    if (!SOURCE_CONFIG) return sourceMessage('Load the source list from GitHub first.', true);
+    const name = $('#src-name').value.trim(), url = $('#src-url').value.trim(), scope = $('#src-scope').value;
+    if (!name || !url) return sourceMessage('Enter both the source name and official URL.', true);
+    let parsed; try { parsed = new URL(url); } catch (_) { return sourceMessage('Enter a valid website URL.', true); }
+    if (parsed.protocol !== 'https:') return sourceMessage('Use the official HTTPS website URL.', true);
+    if (SOURCE_CONFIG.sources.some(x => String(x.url).replace(/\/$/, '') === url.replace(/\/$/, '') || String(x.name).toLowerCase() === name.toLowerCase())) return sourceMessage('A source with this name or URL already exists.', true);
+    const keywords = ($('#src-keywords').value || DEFAULT_SOURCE_KEYWORDS).split(',').map(x => x.trim()).filter(Boolean);
+    SOURCE_CONFIG.sources.push({ name, url, scope, type: 'html', enabled: true, link_keywords: [...new Set(keywords)] });
+    $('#src-name').value = ''; $('#src-url').value = ''; renderSources();
+    sourceMessage(`Added ${name} locally. Click “Save changes to GitHub” to commit it.`);
+  };
+  $('#src-save').onclick = async () => {
+    if (!SOURCE_CONFIG) return sourceMessage('Load sources from GitHub before saving.', true);
+    const btn = $('#src-save'); btn.disabled = true;
+    try {
+      const c = ghConfig(); if (!c) throw new Error('GitHub repository details/token are required.');
+      await ghPut(c, SOURCE_PATH, JSON.stringify(SOURCE_CONFIG, null, 2));
+      sourceMessage(`Saved ${SOURCE_CONFIG.sources.length} sources to ${SOURCE_PATH}. Run the GitHub Actions workflow to test collection.`);
+      toast('Notice sources saved to GitHub');
+    } catch (e) { sourceMessage('Save failed: ' + e.message, true); }
+    finally { btn.disabled = false; }
+  };
 
   /* ---------- visitor counter settings + live pill ---------- */
   $('#s-statssave').onclick = async () => {

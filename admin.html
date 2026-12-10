@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Admin – Career Group 2.0</title>
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="admin.css?v=4">
+<link rel="stylesheet" href="admin.css?v=5">
 </head>
 <body>
 
@@ -20,9 +20,7 @@
     <div class="field"><label>Username</label><input name="user" required autofocus></div>
     <div class="field"><label>Password</label><input name="pass" type="password" required></div>
     <button class="btn" style="width:100%;background:linear-gradient(135deg,#0f766e,#14b8a6)" type="submit">Sign in</button>
-    <p class="hint" style="margin-top:14px">Default login: <b>admin</b> / <b>admin@123</b> – change it in Settings after signing in.</p>
-    <p class="hint" style="margin-top:8px"><a href="#" id="reset-login" style="color:#0f766e;font-weight:700">Forgot password? Reset login</a></p>
-    <p class="hint" style="margin-top:8px"><a href="index.html" style="color:#0f766e;font-weight:700">← Back to website</a></p>
+    <p class="hint" style="margin-top:14px"><a href="index.html" style="color:#0f766e;font-weight:700">← Back to website</a></p>
   </form>
 </div>
 
@@ -45,6 +43,7 @@
       <a href="#/tags" data-route="tags"><i data-ic="layers"></i><span>Tags</span></a>
       <a href="#/old" data-route="old"><i data-ic="archive"></i><span>Old Jobs</span><em class="nbadge" data-badge="old"></em></a>
       <a href="#/seo" data-route="seo"><i data-ic="search"></i><span>SEO Report</span></a>
+      <a href="#/sources" data-route="sources"><i data-ic="link"></i><span>Notice Sources</span></a>
       <a href="#/settings" data-route="settings"><i data-ic="sliders"></i><span>Settings</span></a>
       <a href="index.html" target="_blank" rel="noopener"><i data-ic="ext"></i><span>View Website</span></a>
     </nav>
@@ -93,6 +92,25 @@
       <section class="view" id="view-categories" hidden></section>
       <section class="view" id="view-tags" hidden></section>
       <section class="view" id="view-seo" hidden></section>
+
+      <!-- ===== Official notice sources ===== -->
+      <section class="view" id="view-sources" hidden>
+        <div class="panel" style="margin-bottom:16px">
+          <div class="section-head"><div><h2>Official notice sources</h2><p class="hint">Add official recruitment-board URLs here. Changes are saved directly to automation/sources.json in your GitHub repository.</p></div><button class="btn ghost sm" id="src-refresh" type="button">↻ Load sources</button></div>
+          <div class="form-grid">
+            <div class="field"><label>Source / Board name *</label><input id="src-name" placeholder="e.g. RPSC" required></div>
+            <div class="field"><label>Official website URL *</label><input id="src-url" type="url" placeholder="https://rpsc.rajasthan.gov.in/" required></div>
+            <div class="field"><label>Coverage *</label><select id="src-scope"><option value="india">All India</option><option value="mp">Madhya Pradesh</option><option value="other">Other State</option></select></div>
+            <div class="field"><label>Link keywords (comma separated)</label><input id="src-keywords" value="recruitment, notification, advertisement, vacancy, apply online, result, admit card, answer key, notice, pdf, भर्ती, विज्ञापन, आवेदन"></div>
+          </div>
+          <button class="btn" id="src-add" type="button" style="margin-top:12px">＋ Add source</button>
+          <p class="hint" id="src-message" style="margin-top:10px">Load the current source list to begin. A GitHub token with Contents: Read and write access is required to save.</p>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><h2>Configured sources</h2><p class="hint">Disable a source instead of deleting it if you may need it later.</p></div><button class="btn good sm" id="src-save" type="button">Save changes to GitHub</button></div>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Enabled</th><th>Board</th><th>Official URL</th><th>Coverage</th><th>Actions</th></tr></thead><tbody id="src-body"><tr><td colspan="5">Not loaded yet.</td></tr></tbody></table></div>
+        </div>
+      </section>
 
       <section class="view" id="view-settings" hidden>
         <div class="set-grid">
@@ -273,6 +291,6 @@
 
 <div class="toast" id="toast"></div>
 <script src="app.js?v=4"></script>
-<script src="admin.js?v=4"></script>
+<script src="admin.js?v=5"></script>
 </body>
 </html>
