@@ -819,6 +819,28 @@
         "विज्ञापन",
         "आवेदन"
       ]
+    },
+    {
+      "name": "BSF",
+      "url": "https://rectt.bsf.gov.in/",
+      "scope": "india",
+      "type": "html",
+      "enabled": true,
+      "link_keywords": [
+        "recruitment",
+        "notification",
+        "advertisement",
+        "vacancy",
+        "apply online",
+        "result",
+        "admit card",
+        "answer key",
+        "notice",
+        "pdf",
+        "भर्ती",
+        "विज्ञापन",
+        "आवेदन"
+      ]
     }
   ]
 }
